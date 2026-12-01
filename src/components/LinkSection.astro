@@ -1,10 +1,7 @@
 ---
-type Link = { title: string; url?: string };
+import type { LinkGroup } from "../data/home";
 
-interface Props {
-  header: string;
-  links: Link[];
-}
+type Props = LinkGroup;
 
 const { header, links } = Astro.props;
 ---
