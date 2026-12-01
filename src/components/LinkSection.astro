@@ -11,15 +11,13 @@ const { header, links } = Astro.props;
 
 <h3 class="header">{header}</h3>
 <ul class="links">
-  {
-    links.map(({ title, url }) => (
-      <li class="list-item">
-        <a class="link" href={url}>
-          {title}
-        </a>
-      </li>
-    ))
-  }
+  {links.map(({ title, url }) => (
+    <li class="list-item">
+      <a class="link" href={url}>
+        {title}
+      </a>
+    </li>
+  ))}
 </ul>
 
 <style lang="scss">

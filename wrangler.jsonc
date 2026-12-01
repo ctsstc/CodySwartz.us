@@ -3,10 +3,10 @@
   "name": "codyswartz-us",
   "compatibility_date": "2026-11-30",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
   },
   // Production has no public URL until the custom domain is attached at cutover.
   "workers_dev": false,
   "preview_urls": true,
-  "previews": {}
+  "previews": {},
 }
