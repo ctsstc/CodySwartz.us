@@ -21,3 +21,7 @@ The server answers more than the homepage on codyswartz.us. Each path needs a ho
 - [ ] Existing redirects and the www redirect recreated
 - [ ] Search Console verification file carried over
 - [ ] Decision on the old coursework folders
+
+## Notes
+
+The unlisted download is just over the 25 MiB per-file limit for Workers static assets, so it cannot ship from `public/`. It stays on the server, or moves to R2, behind a redirect rule set in the Cloudflare dashboard. That also keeps its path out of this repo.

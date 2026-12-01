@@ -20,3 +20,7 @@ The old site at /wp is live WordPress, locked down to read-only. A static copy r
 - [ ] Search dropped or replaced with a client-side index
 - [ ] Feeds and query-string URLs redirect or resolve
 - [ ] Public PHP switched off for the site
+
+## Notes
+
+The old theme's pages link `/favico.ico` at the site root (that spelling), so the export has to carry that file over.
