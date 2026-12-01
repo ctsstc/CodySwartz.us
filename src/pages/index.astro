@@ -3,6 +3,9 @@ import CommunitySection from "../components/CommunitySection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import JourneySection from "../components/JourneySection.astro";
 import LinkSection from "../components/LinkSection.astro";
+import Pines from "../components/Pines.astro";
+import Ridge from "../components/Ridge.astro";
+import Sprites from "../components/Sprites.astro";
 import WorkSection from "../components/WorkSection.astro";
 import RunNav from "../components/RunNav.astro";
 import { TIMELINE_SCOPE_STYLE, viewTimelineStyle } from "../data/sections";
@@ -19,6 +22,7 @@ const currentYear = new Date().getFullYear();
     <title>Cody Swartz</title>
   </head>
   <body style={TIMELINE_SCOPE_STYLE}>
+    <Sprites />
     <header class="hero" id="top">
       <div>
         <div class="container">
@@ -97,47 +101,73 @@ const currentYear = new Date().getFullYear();
 
     <main class="run">
       <section
-        class="section"
+        class="section work"
         id="work"
         aria-labelledby="work-title"
         style={viewTimelineStyle("work")}
       >
-        <h2 id="work-title">Work</h2>
-        <WorkSection />
+        <div class="inner">
+          <header class="section-head">
+            <p class="kicker">Upper mountain</p>
+            <h2 id="work-title">Work</h2>
+          </header>
+          <WorkSection />
+        </div>
+        <Pines side="left" count={3} />
+        <Pines side="right" count={4} />
       </section>
 
       <section
-        class="section"
+        class="section journey"
         id="journey"
         aria-labelledby="journey-title"
         style={viewTimelineStyle("journey")}
       >
-        <h2 id="journey-title">Journey</h2>
-        <JourneySection />
+        <div class="inner">
+          <header class="section-head">
+            <p class="kicker">The long run</p>
+            <h2 id="journey-title">Journey</h2>
+          </header>
+          <JourneySection />
+        </div>
+        <Pines side="left" count={5} />
+        <Pines side="right" count={3} />
       </section>
 
+      <Ridge />
+
       <section
-        class="section"
+        class="section community"
         id="community"
         aria-labelledby="community-title"
         style={viewTimelineStyle("community")}
       >
-        <h2 id="community-title">Community</h2>
-        <CommunitySection />
+        <div class="inner">
+          <header class="section-head">
+            <p class="kicker">The lodge</p>
+            <h2 id="community-title">Community</h2>
+          </header>
+          <CommunitySection />
+        </div>
       </section>
 
       <section
-        class="section"
+        class="section contact"
         id="contact"
         aria-labelledby="contact-title"
         style={viewTimelineStyle("contact")}
       >
-        <h2 id="contact-title">Contact</h2>
-        <ContactSection />
+        <div class="inner">
+          <header class="section-head">
+            <p class="kicker">Base area</p>
+            <h2 id="contact-title">Contact</h2>
+          </header>
+          <ContactSection />
+        </div>
       </section>
     </main>
 
-    <footer class="container">
+    <footer class="footer">
       <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
     </footer>
   </body>
@@ -224,9 +254,85 @@ const currentYear = new Date().getFullYear();
   }
 
   .section {
-    padding: 80px 20px;
+    position: relative;
+    padding: 72px 20px;
     scroll-margin-top: 56px;
     view-timeline-axis: block;
     view-timeline-inset: 35% 64%;
+    overflow: clip;
+
+    @media screen and (min-width: $breakpoint-mobile-small) {
+      padding: 96px 40px;
+    }
+  }
+
+  .inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    margin-bottom: 24px;
+
+    h2 {
+      font-family: $font-stack;
+      font-size: 48px;
+
+      @media screen and (min-width: $breakpoint-mobile-small) {
+        font-size: 64px;
+      }
+    }
+  }
+
+  .kicker {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: $sign;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .work {
+    background: linear-gradient(white, $snow);
+  }
+
+  .journey {
+    padding-bottom: calc(clamp(64px, 12vw, 160px) + 48px);
+    background: $snow;
+  }
+
+  .community {
+    background: linear-gradient($snow-deep, $snow);
+  }
+
+  .contact {
+    padding-bottom: 0;
+    background: linear-gradient($snow, $snow-deep 40%, $ice);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 0;
+      height: 40px;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: white;
+    }
+  }
+
+  .footer {
+    padding: 24px 20px 32px;
+    background: white;
+    text-align: center;
+    font-size: 15px;
   }
 </style>

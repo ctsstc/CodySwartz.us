@@ -71,6 +71,12 @@ import { SECTIONS, timelineName } from "../data/sections";
     font-size: 15px;
     letter-spacing: 0.04em;
     text-transform: uppercase;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 16px 4px 14px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
   }
 
   @supports (animation-timeline: view()) {

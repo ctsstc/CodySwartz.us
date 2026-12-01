@@ -4,12 +4,182 @@ import { CONTACT } from "../data/run";
 
 <p class="lede">Come in out of the cold. These are the best ways to reach me.</p>
 
-<ul class="signposts">
-  {
-    CONTACT.map(({ title, url }) => (
-      <li>
-        <a class="signpost" href={url}>{title}</a>
-      </li>
-    ))
+<div class="base-area">
+  <ul class="signposts">
+    {
+      CONTACT.map(({ title, url }) => (
+        <li>
+          <a class="signpost" href={url}>
+            {title}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <svg
+    class="lodge"
+    viewBox="0 0 360 220"
+    width="360"
+    height="220"
+    aria-hidden="true"
+  >
+    <g class="smoke" fill="white">
+      <circle cx="232" cy="44" r="7" opacity="0.8"></circle>
+      <circle cx="240" cy="30" r="9" opacity="0.6"></circle>
+      <circle cx="252" cy="14" r="11" opacity="0.4"></circle>
+    </g>
+    <rect x="222" y="54" width="18" height="40" fill="#5b3a24"></rect>
+    <rect x="219" y="50" width="24" height="7" fill="white"></rect>
+    <path d="M70 200 180 62 290 200z" fill="#5b3a24"></path>
+    <path d="M98 200 180 98 262 200z" fill="#7a4b2a"></path>
+    <path
+      d="M70 200 180 62 290 200"
+      fill="none"
+      stroke="white"
+      stroke-width="7"
+      stroke-linejoin="round"></path>
+    <path d="M150 150h60v50h-60z" fill="#ffc04d"></path>
+    <path d="M180 150v50M150 175h60" stroke="#5b3a24" stroke-width="4"></path>
+    <path d="M168 120 180 106 192 120v14h-24z" fill="#ffc04d"></path>
+    <path d="M166 192h28v8h-28z" fill="#5b3a24"></path>
+    <g color="#2f4f3e">
+      <use href="#pine" x="8" y="112" width="56" height="90"></use>
+      <use href="#pine" x="46" y="140" width="38" height="62"></use>
+      <use href="#pine" x="296" y="104" width="58" height="96"></use>
+      <use href="#pine" x="278" y="146" width="34" height="56"></use>
+    </g>
+    <path
+      d="M0 206C60 192 120 200 180 198s120-8 180 6v16H0z"
+      fill="white"></path>
+  </svg>
+</div>
+
+<style lang="scss">
+  @use "../styles/breakpoints" as *;
+  @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
+
+  .lede {
+    max-width: 560px;
+    padding-bottom: 24px;
+    font-size: 18px;
+    line-height: 1.5;
   }
-</ul>
+
+  .base-area {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+
+    @media screen and (min-width: $breakpoint-mobile) {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -40px -40px 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, white 1.5px, transparent 2px),
+        radial-gradient(circle, white 1px, transparent 1.5px);
+      background-size:
+        70px 70px,
+        43px 43px;
+      background-position:
+        0 0,
+        20px 30px;
+      opacity: 0.9;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .base-area::before {
+      animation: snowfall 12s linear infinite;
+    }
+
+    .smoke {
+      animation: drift 4s ease-in-out infinite alternate;
+    }
+  }
+
+  @keyframes snowfall {
+    to {
+      background-position:
+        0 280px,
+        20px 202px;
+    }
+  }
+
+  @keyframes drift {
+    to {
+      transform: translate(6px, -4px);
+    }
+  }
+
+  .signposts {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    max-width: 320px;
+    padding: 0 0 24px 20px;
+    border-left: 10px solid $wood-dark;
+    list-style: none;
+
+    @media screen and (min-width: $breakpoint-mobile) {
+      margin-bottom: 40px;
+    }
+  }
+
+  .signpost {
+    display: block;
+    width: fit-content;
+    min-width: 200px;
+    padding: 10px 40px 10px 16px;
+    background: $wood;
+    clip-path: polygon(
+      0 0,
+      calc(100% - 22px) 0,
+      100% 50%,
+      calc(100% - 22px) 100%,
+      0 100%
+    );
+    color: white;
+    font-family: $font-stack;
+    font-size: 20px;
+    letter-spacing: 0.02em;
+
+    &:hover,
+    &:focus-visible {
+      background: $sign;
+      color: white;
+      text-shadow: none;
+    }
+  }
+
+  .signposts li:nth-child(even) .signpost {
+    background: $wood-dark;
+
+    &:hover,
+    &:focus-visible {
+      background: $sign;
+    }
+  }
+
+  .lodge {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+  }
+</style>
