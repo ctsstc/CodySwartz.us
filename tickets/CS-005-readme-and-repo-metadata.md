@@ -1,7 +1,7 @@
 ---
 id: CS-005
 title: "Rewrite the README and repo metadata"
-status: todo
+status: in-progress
 phase: foundation
 priority: low
 size: S
@@ -15,5 +15,5 @@ The README is still create-next-app boilerplate and the repo has no homepage or 
 
 ## Done when
 
-- [ ] README covers what the site is, how to run it, how previews and deploys work
+- [x] README covers what the site is, how to run it, how previews and deploys work
 - [ ] Repo description, homepage URL and topics set on GitHub
