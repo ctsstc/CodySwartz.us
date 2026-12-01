@@ -33,6 +33,52 @@
   font-display: swap;
 }
 
+// Arial resized to the web faces' metrics so the swap does not reflow text.
+// Values come from the woff2 files and the page's own text; recompute if a face changes.
+@font-face {
+  font-family: "Founders Grotesk Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: bold;
+  font-style: normal;
+  size-adjust: 91.43%;
+  ascent-override: 68.91%;
+  descent-override: 40.47%;
+  line-gap-override: 21.88%;
+}
+
+@font-face {
+  font-family: "Avenir Next LT Pro Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: 500;
+  font-style: normal;
+  size-adjust: 103.83%;
+  ascent-override: 72.8%;
+  descent-override: 23.51%;
+  line-gap-override: 19.28%;
+}
+
+@font-face {
+  font-family: "Avenir Next LT Pro Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: bold;
+  font-style: normal;
+  size-adjust: 99.23%;
+  ascent-override: 76.17%;
+  descent-override: 24.6%;
+  line-gap-override: 20.17%;
+}
+
+@font-face {
+  font-family: "Avenir Next LT Pro Fallback";
+  src: local("Arial"), local("ArialMT");
+  font-weight: normal;
+  font-style: normal;
+  size-adjust: 102.72%;
+  ascent-override: 73.59%;
+  descent-override: 23.77%;
+  line-gap-override: 19.49%;
+}
+
 * {
   margin: 0;
   padding: 0;
