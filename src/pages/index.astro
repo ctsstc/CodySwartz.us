@@ -1,5 +1,9 @@
 ---
+import CommunitySection from "../components/CommunitySection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import JourneySection from "../components/JourneySection.astro";
 import LinkSection from "../components/LinkSection.astro";
+import WorkSection from "../components/WorkSection.astro";
 import RunNav from "../components/RunNav.astro";
 import { TIMELINE_SCOPE_STYLE, viewTimelineStyle } from "../data/sections";
 import "../styles/globals.scss";
@@ -99,6 +103,7 @@ const currentYear = new Date().getFullYear();
         style={viewTimelineStyle("work")}
       >
         <h2 id="work-title">Work</h2>
+        <WorkSection />
       </section>
 
       <section
@@ -108,6 +113,7 @@ const currentYear = new Date().getFullYear();
         style={viewTimelineStyle("journey")}
       >
         <h2 id="journey-title">Journey</h2>
+        <JourneySection />
       </section>
 
       <section
@@ -117,6 +123,7 @@ const currentYear = new Date().getFullYear();
         style={viewTimelineStyle("community")}
       >
         <h2 id="community-title">Community</h2>
+        <CommunitySection />
       </section>
 
       <section
@@ -126,6 +133,7 @@ const currentYear = new Date().getFullYear();
         style={viewTimelineStyle("contact")}
       >
         <h2 id="contact-title">Contact</h2>
+        <ContactSection />
       </section>
     </main>
 

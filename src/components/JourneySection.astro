@@ -1,0 +1,27 @@
+---
+import { JOURNEY } from "../data/run";
+---
+
+<p class="lede">The run so far, from the top of the hill to today.</p>
+
+<ol class="trail">
+  {
+    JOURNEY.map((stop) => (
+      <li class="stop">
+        <span class="marker">{stop.year}</span>
+        <div class="card">
+          {stop.turningPoint && <p class="flag">{stop.turningPoint}</p>}
+          <h3>{stop.title}</h3>
+          <p class="org">
+            {stop.org}
+            {stop.years !== stop.year && (
+              <span class="years">, {stop.years}</span>
+            )}
+          </p>
+          <p class="detail">{stop.detail}</p>
+          {stop.link && <a href={stop.link.url}>{stop.link.title}</a>}
+        </div>
+      </li>
+    ))
+  }
+</ol>
