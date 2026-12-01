@@ -4,22 +4,24 @@ Cody Swartz's personal site. A static [Astro](https://astro.build/) build with n
 
 ## Develop
 
-Needs Node 22.23.4 or newer and pnpm.
+Needs Node 22.23.4 or newer and [Bun](https://bun.sh/) 1.4.4 or newer. Bun installs the dependencies and runs the scripts. Astro itself still runs on Node. Older Bun versions cannot read `bun.lock`, and [.tool-versions](.tool-versions) selects the right one under asdf.
 
 ```bash
-pnpm install
+bun install
 ```
 
 ```bash
-pnpm dev
+bun run dev
 ```
 
 | Command | Does |
 | --- | --- |
-| `pnpm dev` | Dev server on http://localhost:4321 |
-| `pnpm build` | Static build into `dist/` |
-| `pnpm preview` | Serve the built `dist/` locally |
-| `pnpm check` | Type-check `.astro` and TypeScript files |
+| `bun run dev` | Dev server on http://localhost:4321 |
+| `bun run build` | Static build into `dist/` |
+| `bun run preview` | Serve the built `dist/` locally |
+| `bun run check` | Type-check `.astro` and TypeScript files |
+
+Keep the `run` in `bun run build`. A bare `bun build` is Bun's own bundler, not the Astro build.
 
 ## Deploys and previews
 
@@ -29,13 +31,13 @@ With the repo connected under Workers Builds, Cloudflare does the rest:
 
 | Push to | Runs | Result |
 | --- | --- | --- |
-| `master` | `pnpm build`, then `npx wrangler deploy` | Production deploy |
-| Any other branch | `pnpm build`, then `npx wrangler preview` | A preview URL for that branch, posted on its pull request |
+| `master` | `bun run build`, then `npx wrangler deploy` | Production deploy |
+| Any other branch | `bun run build`, then `npx wrangler preview` | A preview URL for that branch, posted on its pull request |
 
 To put up a preview by hand from a signed-in machine:
 
 ```bash
-pnpm build && pnpm wrangler preview
+bun run build && bunx wrangler preview
 ```
 
 > [!NOTE]
