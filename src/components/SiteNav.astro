@@ -1,0 +1,50 @@
+---
+import { SECTIONS, timelineName } from "../data/sections";
+---
+
+<nav class="site-nav" aria-label="Sections">
+  <div class="inner">
+    <a class="home" href="#top">Cody Swartz</a>
+    <ul class="list">
+      {
+        SECTIONS.map(({ id, label }) => (
+          <li>
+            <a
+              class="link"
+              href={`#${id}`}
+              style={`--section-timeline: ${timelineName(id)}`}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</nav>
+
+<style lang="scss">
+  @use "../styles/colors" as *;
+  @use "../styles/layout" as *;
+
+  .site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    height: $nav-height;
+    background: white;
+  }
+
+  .link {
+    animation: current-section linear;
+    animation-timeline: var(--section-timeline);
+  }
+
+  @keyframes current-section {
+    from,
+    to {
+      color: $dark;
+      border-bottom-color: $orange;
+    }
+  }
+</style>

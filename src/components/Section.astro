@@ -1,0 +1,32 @@
+---
+import { timelineName, type SectionId } from "../data/sections";
+
+interface Props {
+  id: SectionId;
+  title: string;
+  intro: string;
+}
+
+const { id, title, intro } = Astro.props;
+---
+
+<section
+  id={id}
+  class="section"
+  aria-labelledby={`${id}-title`}
+  style={`view-timeline-name: ${timelineName(id)}`}
+>
+  <h2 id={`${id}-title`} class="title">{title}</h2>
+  <p class="intro">{intro}</p>
+  <slot />
+</section>
+
+<style lang="scss">
+  @use "../styles/layout" as *;
+
+  .section {
+    scroll-margin-top: $nav-height;
+    // Shrinks the view timeline to a line 40% down the viewport, so exactly one section is current.
+    view-timeline-inset: 40% 59.9%;
+  }
+</style>
