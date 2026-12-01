@@ -13,9 +13,13 @@ const { header, links } = Astro.props;
 <ul class="links">
   {links.map(({ title, url }) => (
     <li class="list-item">
-      <a class="link" href={url}>
-        {title}
-      </a>
+      {url ? (
+        <a class="link" href={url}>
+          {title}
+        </a>
+      ) : (
+        <span class="link">{title}</span>
+      )}
     </li>
   ))}
 </ul>
