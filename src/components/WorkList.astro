@@ -4,13 +4,14 @@ import type { WorkEntry } from "../data/work";
 interface Props {
   title: string;
   entries: WorkEntry[];
+  layout?: "list" | "grid";
 }
 
-const { title, entries } = Astro.props;
+const { title, entries, layout = "list" } = Astro.props;
 ---
 
 <h3 class="group-title">{title}</h3>
-<ol class="work-list">
+<ol class:list={["work-list", `work-list-${layout}`]}>
   {
     entries.map(({ outcome, name, role, years, detail, stack, links }) => (
       <li class="work-item">
@@ -33,3 +34,131 @@ const { title, entries } = Astro.props;
     ))
   }
 </ol>
+
+<style lang="scss">
+  @use "../styles/breakpoints" as *;
+  @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
+
+  .group-title {
+    margin-bottom: 4px;
+    color: $muted;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+
+    .work-list + & {
+      margin-top: 48px;
+    }
+  }
+
+  .work-list {
+    list-style: none;
+
+    p {
+      padding-bottom: 0;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    a {
+      text-decoration: underline;
+      text-decoration-color: $orange;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .work-list-grid {
+    @media screen and (min-width: $breakpoint-mobile + 1) {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 40px;
+    }
+  }
+
+  .work-item {
+    padding: 20px 0 22px;
+    border-top: 1px solid $rule;
+
+    .work-list-list & {
+      @media screen and (min-width: $breakpoint-mobile + 1) {
+        display: grid;
+        grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+        align-content: start;
+        column-gap: 40px;
+
+        > * {
+          grid-column: 2;
+        }
+
+        .work-outcome {
+          grid-column: 1;
+          grid-row: 1 / span 4;
+        }
+
+        .work-meta {
+          margin-top: 2px;
+        }
+      }
+    }
+  }
+
+  .work-outcome {
+    max-width: 30em;
+    font-family: $font-stack;
+    font-size: 26px;
+    line-height: 1.15;
+
+    .work-list-grid & {
+      font-size: 22px;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      font-size: 22px;
+
+      .work-list-grid & {
+        font-size: 20px;
+      }
+    }
+  }
+
+  .work-meta {
+    margin-top: 10px;
+
+    span {
+      color: $muted;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    span + span::before {
+      content: "\00b7";
+      margin: 0 0.5em;
+    }
+
+    .work-name {
+      color: $dark;
+      font-weight: bold;
+    }
+  }
+
+  .work-detail {
+    max-width: 40em;
+    margin-top: 6px;
+  }
+
+  .work-list .work-stack {
+    margin-top: 4px;
+    color: $muted;
+    font-size: 14px;
+  }
+
+  .work-links {
+    display: flex;
+    gap: 16px;
+    margin-top: 8px;
+  }
+</style>
