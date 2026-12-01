@@ -21,3 +21,7 @@ The intro paragraph and several links are stale, and some list items are not lin
 ## Notes
 
 Carries over GitHub issue 12 on this repo.
+
+2026-12-01: the draft PR applies the most conservative intro (same facts, the Uptech Studio line moved up and reworded) and keeps the three link-less items as plain text. The other intro options and a per-item proposal for the plain text items are in the PR body. Both boxes stay open until CS-009 settles the positioning and Cody picks the options.
+
+Link check on 2026-12-01 with `curl -sI`: every URL answers. `upte.ch` gave a 301 to `www.uptechstudio.com`, so the link now points there. LinkedIn answers `HEAD` with 405 and a `GET` with a 301 to the same profile without the trailing slash, so it stays.
