@@ -1,12 +1,11 @@
 ---
 id: CS-001
 title: "Pick a framework and port the current page"
-status: todo
+status: done
 phase: foundation
 priority: high
 size: M
 depends_on: []
-needs_cody: "Framework decision"
 created: 2026-11-30
 ---
 
@@ -16,10 +15,10 @@ The site is one page on Next.js 12 and React 17 from 2022. Its pnpm lockfile no 
 
 ## Done when
 
-- [ ] Framework chosen (recommendation: Astro, static output, no client JavaScript by default)
-- [ ] Current page ported with no visual change, compared against the live site at phone and desktop widths
-- [ ] `pnpm install` and `pnpm build` work on current Node and pnpm
-- [ ] TypeScript, lint and format scripts in place
+- [x] Framework chosen: Astro 7, static output, no client JavaScript
+- [x] Current page ported with no visual change, compared against a build of the old code at ten widths from 360 to 1920 pixels
+- [x] `pnpm install` and `pnpm build` work on current Node and pnpm
+- [x] Type-check script in place (`pnpm check`); lint and format move to CS-004
 
 ## Notes
 

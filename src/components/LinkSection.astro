@@ -1,0 +1,55 @@
+---
+type Link = { title: string; url?: string };
+
+interface Props {
+  header: string;
+  links: Link[];
+}
+
+const { header, links } = Astro.props;
+---
+
+<h3 class="header">{header}</h3>
+<ul class="links">
+  {
+    links.map(({ title, url }) => (
+      <li class="list-item">
+        <a class="link" href={url}>
+          {title}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style lang="scss">
+  @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
+
+  .header {
+    margin: 0 0 20px;
+    display: block;
+    color: $gray;
+    font-family: $font-stack2;
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 120%;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .links {
+    list-style: none;
+    margin-bottom: 28px;
+  }
+
+  .list-item {
+    line-height: 100%;
+  }
+
+  .link {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 100%;
+  }
+</style>
