@@ -5,6 +5,11 @@ import "../styles/globals.scss";
 const OG_TYPE_WEBSITE = "website";
 const OG_LOCALE = "en_US";
 const TWITTER_CARD_LARGE_IMAGE = "summary_large_image";
+const SCHEMA = {
+  context: "https://schema.org",
+  profilePage: "ProfilePage",
+  person: "Person",
+};
 
 const title = "Cody Swartz, senior developer from Bend, Oregon";
 const description =
@@ -27,6 +32,21 @@ const profiles = [
     url: "https://stackoverflow.com/users/349659/cts-ae",
   },
 ];
+
+const structuredData = {
+  "@context": SCHEMA.context,
+  "@type": SCHEMA.profilePage,
+  url: canonicalUrl,
+  name: title,
+  description,
+  mainEntity: {
+    "@type": SCHEMA.person,
+    name: "Cody Swartz",
+    url: canonicalUrl,
+    jobTitle: "Senior Developer",
+    sameAs: profiles.map(({ url }) => url),
+  },
+};
 ---
 
 <html lang="en">
@@ -61,6 +81,12 @@ const profiles = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={socialImage.url} />
     <meta name="twitter:image:alt" content={socialImage.alt} />
+
+    <script
+      is:inline
+      type="application/ld+json"
+      set:html={JSON.stringify(structuredData)}
+    />
   </head>
   <body>
     <div>
