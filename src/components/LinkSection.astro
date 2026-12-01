@@ -34,7 +34,8 @@ const { header, links } = Astro.props;
     color: $gray;
     font-family: $font-stack2;
     font-size: 22px;
-    font-weight: 600;
+    // Bold at 22px is WCAG large text, which is what lets $gray stay this light.
+    font-weight: bold;
     line-height: 120%;
     text-align: left;
     text-transform: uppercase;
