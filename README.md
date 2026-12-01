@@ -39,7 +39,7 @@ pnpm build && pnpm wrangler preview
 ```
 
 > [!NOTE]
-> Preview URLs on `workers.dev` are public but unlisted, and Cloudflare marks them `noindex`.
+> Preview URLs on `workers.dev` are public but unlisted, and Cloudflare marks them `noindex`. The production `workers.dev` address is off (`workers_dev: false`), so a production deploy is not reachable until the custom domain is attached.
 
 ## Layout
 
