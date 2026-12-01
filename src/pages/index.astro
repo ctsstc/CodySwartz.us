@@ -1,5 +1,7 @@
 ---
 import LinkSection from "../components/LinkSection.astro";
+import RunNav from "../components/RunNav.astro";
+import { TIMELINE_SCOPE_STYLE, viewTimelineStyle } from "../data/sections";
 import "../styles/globals.scss";
 
 const currentYear = new Date().getFullYear();
@@ -12,82 +14,124 @@ const currentYear = new Date().getFullYear();
     <link rel="icon" href="/images/favicon.png" />
     <title>Cody Swartz</title>
   </head>
-  <body>
-    <div>
-      <div class="container">
-        <main class="intro">
-          <h1 class="title">
-            Hello there,
-            <br /> I'm <em>Cody Swartz</em>
-          </h1>
+  <body style={TIMELINE_SCOPE_STYLE}>
+    <header class="hero" id="top">
+      <div>
+        <div class="container">
+          <div class="intro">
+            <h1 class="title">
+              Hello there,
+              <br /> I'm <em>Cody Swartz</em>
+            </h1>
 
-          <p>
-            I'm a senior developer born and raised in Bend, Oregon. When I'm not
-            busy working, I like to snowboard, play video games, or travel
-            around. I am currently working with the Uptech Studio crew.
-          </p>
-          <img
-            class="snowboarder"
-            alt="snowboarder avatar giving a thumbs up"
-            src="/images/snowboarder.svg"
-          />
-        </main>
+            <p>
+              I'm a senior developer born and raised in Bend, Oregon. When I'm
+              not busy working, I like to snowboard, play video games, or travel
+              around. I am currently working with the Uptech Studio crew.
+            </p>
+            <img
+              class="snowboarder"
+              alt="snowboarder avatar giving a thumbs up"
+              src="/images/snowboarder.svg"
+            />
+          </div>
 
-        <aside class="links">
-          <LinkSection
-            header="What I'm Working On"
-            links={[
-              { title: "Uptech Studio", url: "https://upte.ch/" },
-              {
-                title: "Discord Chat with Logic Happens",
-                url: "https://github.com/LogicHappens",
-              },
-            ]}
-          />
+          <aside class="links">
+            <LinkSection
+              header="What I'm Working On"
+              links={[
+                { title: "Uptech Studio", url: "https://upte.ch/" },
+                {
+                  title: "Discord Chat with Logic Happens",
+                  url: "https://github.com/LogicHappens",
+                },
+              ]}
+            />
 
-          <LinkSection
-            header="Social & Community"
-            links={[
-              {
-                title: "LinkedIn",
-                url: "https://www.linkedin.com/in/codyswartz/",
-              },
-              { title: "GitHub", url: "https://github.com/ctsstc" },
-              {
-                title: "StackOverflow",
-                url: "https://stackoverflow.com/users/349659/cts-ae",
-              },
-            ]}
-          />
+            <LinkSection
+              header="Social & Community"
+              links={[
+                {
+                  title: "LinkedIn",
+                  url: "https://www.linkedin.com/in/codyswartz/",
+                },
+                { title: "GitHub", url: "https://github.com/ctsstc" },
+                {
+                  title: "StackOverflow",
+                  url: "https://stackoverflow.com/users/349659/cts-ae",
+                },
+              ]}
+            />
 
-          <LinkSection
-            header="Side Projects & Dreams"
-            links={[
-              {
-                title: "Kumoricon Website & IT Crew",
-                url: "https://www.kumoricon.org/",
-              },
-              { title: "Happy Hour" },
-              { title: "EZ Menu & Delivery" },
-            ]}
-          />
+            <LinkSection
+              header="Side Projects & Dreams"
+              links={[
+                {
+                  title: "Kumoricon Website & IT Crew",
+                  url: "https://www.kumoricon.org/",
+                },
+                { title: "Happy Hour" },
+                { title: "EZ Menu & Delivery" },
+              ]}
+            />
 
-          <LinkSection
-            header="Places to Go & Things to See"
-            links={[{ title: "Escape this continent" }]}
-          />
+            <LinkSection
+              header="Places to Go & Things to See"
+              links={[{ title: "Escape this continent" }]}
+            />
 
-          <LinkSection
-            header="Classically Trained"
-            links={[{ title: "Last Decade's Site", url: "/wp" }]}
-          />
-        </aside>
+            <LinkSection
+              header="Classically Trained"
+              links={[{ title: "Last Decade's Site", url: "/wp" }]}
+            />
+          </aside>
+        </div>
       </div>
+    </header>
 
-      <div class="container">
-        <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
-      </div>
-    </div>
+    <RunNav />
+
+    <main class="run">
+      <section
+        class="section"
+        id="work"
+        aria-labelledby="work-title"
+        style={viewTimelineStyle("work")}
+      >
+        <h2 id="work-title">Work</h2>
+      </section>
+
+      <section
+        class="section"
+        id="journey"
+        aria-labelledby="journey-title"
+        style={viewTimelineStyle("journey")}
+      >
+        <h2 id="journey-title">Journey</h2>
+      </section>
+
+      <section
+        class="section"
+        id="community"
+        aria-labelledby="community-title"
+        style={viewTimelineStyle("community")}
+      >
+        <h2 id="community-title">Community</h2>
+      </section>
+
+      <section
+        class="section"
+        id="contact"
+        aria-labelledby="contact-title"
+        style={viewTimelineStyle("contact")}
+      >
+        <h2 id="contact-title">Contact</h2>
+      </section>
+    </main>
+
+    <footer class="container">
+      <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
+    </footer>
   </body>
 </html>
 
@@ -95,6 +139,16 @@ const currentYear = new Date().getFullYear();
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
   @use "../styles/fonts" as *;
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(/images/mountains.svg) no-repeat scroll center center white;
+    background-size: 150% auto;
+    background-position: center bottom;
+  }
 
   .container {
     padding: 40px 80px;
@@ -159,5 +213,12 @@ const currentYear = new Date().getFullYear();
     @media screen and (max-width: $breakpoint-mobile) {
       width: 100%;
     }
+  }
+
+  .section {
+    padding: 80px 20px;
+    scroll-margin-top: 56px;
+    view-timeline-axis: block;
+    view-timeline-inset: 35% 64%;
   }
 </style>

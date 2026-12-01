@@ -39,14 +39,7 @@
 body {
   font: 100% $font-stack2;
   color: $dark;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background: url(/images/mountains.svg) no-repeat scroll center center white;
-  background-size: 150% auto;
-  background-position: center bottom;
+  background: white;
 }
 
 a {
