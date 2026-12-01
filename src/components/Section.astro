@@ -22,11 +22,43 @@ const { id, title, intro } = Astro.props;
 </section>
 
 <style lang="scss">
+  @use "../styles/breakpoints" as *;
+  @use "../styles/fonts" as *;
   @use "../styles/layout" as *;
 
   .section {
+    padding: 64px 80px 24px;
     scroll-margin-top: $nav-height;
     // Shrinks the view timeline to a line 40% down the viewport, so exactly one section is current.
     view-timeline-inset: 40% 59.9%;
+
+    // The last section must be able to reach that line when the page is scrolled to the end.
+    &:last-child {
+      min-height: 60svh;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 48px 20px 16px;
+    }
+  }
+
+  .title {
+    font-family: $font-stack;
+    font-size: 48px;
+    margin-bottom: 12px;
+
+    @media screen and (max-width: $breakpoint-mobile) {
+      font-size: 36px;
+    }
+  }
+
+  .intro {
+    max-width: 560px;
+    padding-bottom: 32px;
+    line-height: 150%;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      font-size: 18px;
+    }
   }
 </style>

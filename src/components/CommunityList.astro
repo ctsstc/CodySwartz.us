@@ -21,3 +21,41 @@ import { COMMUNITY } from "../data/community";
     ))
   }
 </div>
+
+<style lang="scss">
+  @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
+
+  .groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px 40px;
+  }
+
+  .heading {
+    margin-bottom: 8px;
+    color: $gray-text;
+    font-family: $font-stack2;
+    font-size: 18px;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  .list {
+    list-style: none;
+  }
+
+  .item {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 12px 0;
+    border-bottom: 1px solid $gray;
+    font-size: 16px;
+    line-height: 150%;
+  }
+
+  .name {
+    font-size: 18px;
+  }
+</style>

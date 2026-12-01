@@ -24,7 +24,9 @@ import { SECTIONS, timelineName } from "../data/sections";
 </nav>
 
 <style lang="scss">
+  @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
   @use "../styles/layout" as *;
 
   .site-nav {
@@ -33,11 +35,60 @@ import { SECTIONS, timelineName } from "../data/sections";
     z-index: 1;
     height: $nav-height;
     background: white;
+    border-bottom: 1px solid $gray;
+  }
+
+  .inner {
+    max-width: $content-max-width;
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 80px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 0 20px;
+    }
+  }
+
+  .home {
+    font-family: $font-stack;
+    font-size: 22px;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      display: none;
+    }
+  }
+
+  .list {
+    list-style: none;
+    display: flex;
+    gap: 28px;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
   }
 
   .link {
+    display: block;
+    padding: 6px 0 3px;
+    border-bottom: 3px solid transparent;
+    color: $gray-text;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
     animation: current-section linear;
     animation-timeline: var(--section-timeline);
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      font-size: 14px;
+    }
   }
 
   @keyframes current-section {
