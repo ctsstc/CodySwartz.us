@@ -1,0 +1,58 @@
+---
+interface Props {
+  count: number;
+  side: "left" | "right";
+}
+
+const PINE_HEIGHTS = [72, 52, 96, 60, 84];
+const PINE_RATIO = 40 / 64;
+
+const { count, side } = Astro.props;
+const heights = Array.from(
+  { length: count },
+  (_, i) => PINE_HEIGHTS[i % PINE_HEIGHTS.length],
+);
+---
+
+<div class={`pines pines-${side}`} aria-hidden="true">
+  {
+    heights.map((height) => (
+      <svg width={Math.round(height * PINE_RATIO)} height={height}>
+        <use href="#pine" />
+      </svg>
+    ))
+  }
+</div>
+
+<style lang="scss">
+  @use "../styles/breakpoints" as *;
+  @use "../styles/colors" as *;
+
+  .pines {
+    position: absolute;
+    z-index: 1;
+    bottom: 0;
+    display: none;
+    align-items: flex-end;
+    gap: 2px;
+    color: $pine-light;
+    pointer-events: none;
+
+    @media screen and (min-width: $breakpoint-mobile) {
+      display: flex;
+    }
+
+    svg:nth-child(odd) {
+      color: $pine;
+    }
+  }
+
+  .pines-left {
+    left: 12px;
+  }
+
+  .pines-right {
+    right: 12px;
+    flex-direction: row-reverse;
+  }
+</style>
