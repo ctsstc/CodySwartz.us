@@ -3,6 +3,13 @@ import LinkSection from "../components/LinkSection.astro";
 import "../styles/globals.scss";
 
 const currentYear = new Date().getFullYear();
+
+const SECTIONS = [
+  { id: "work", label: "Work" },
+  { id: "journey", label: "Journey" },
+  { id: "community", label: "Community" },
+  { id: "contact", label: "Contact" },
+];
 ---
 
 <html lang="en">
@@ -13,9 +20,9 @@ const currentYear = new Date().getFullYear();
     <title>Cody Swartz</title>
   </head>
   <body>
-    <div>
+    <header class="hero">
       <div class="container">
-        <main class="intro">
+        <div class="intro">
           <h1 class="title">
             Hello there,
             <br /> I'm <em>Cody Swartz</em>
@@ -31,7 +38,7 @@ const currentYear = new Date().getFullYear();
             alt="snowboarder avatar giving a thumbs up"
             src="/images/snowboarder.svg"
           />
-        </main>
+        </div>
 
         <aside class="links">
           <LinkSection
@@ -83,10 +90,48 @@ const currentYear = new Date().getFullYear();
           />
         </aside>
       </div>
+    </header>
 
-      <div class="container">
+    <div class="page">
+      <nav class="section-nav" aria-label="Sections">
+        <ul class="section-nav-list">
+          {
+            SECTIONS.map(({ id, label }) => (
+              <li>
+                <a class={`section-link section-link-${id}`} href={`#${id}`}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <main>
+        <section id="work" class="section" aria-labelledby="work-title">
+          <h2 id="work-title" class="section-title">Work</h2>
+        </section>
+
+        <section id="journey" class="section" aria-labelledby="journey-title">
+          <h2 id="journey-title" class="section-title">Journey</h2>
+        </section>
+
+        <section
+          id="community"
+          class="section"
+          aria-labelledby="community-title"
+        >
+          <h2 id="community-title" class="section-title">Community</h2>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="section-title">Contact</h2>
+        </section>
+      </main>
+
+      <footer class="container">
         <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
-      </div>
+      </footer>
     </div>
   </body>
 </html>
@@ -95,6 +140,15 @@ const currentYear = new Date().getFullYear();
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
   @use "../styles/fonts" as *;
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(/images/mountains.svg) no-repeat center bottom;
+    background-size: 150% auto;
+  }
 
   .container {
     padding: 40px 80px;
