@@ -1,8 +1,20 @@
 ---
 import LinkSection from "../components/LinkSection.astro";
+import WorkList from "../components/WorkList.astro";
+import { COMMUNITY, UPSTREAM } from "../data/community";
+import { CONTACT_LINKS } from "../data/contact";
+import { JOURNEY } from "../data/journey";
+import { PROJECTS, ROLES } from "../data/work";
 import "../styles/globals.scss";
 
 const currentYear = new Date().getFullYear();
+
+const SECTIONS = [
+  { id: "work", label: "Work" },
+  { id: "journey", label: "Journey" },
+  { id: "community", label: "Community" },
+  { id: "contact", label: "Contact" },
+];
 ---
 
 <html lang="en">
@@ -13,9 +25,9 @@ const currentYear = new Date().getFullYear();
     <title>Cody Swartz</title>
   </head>
   <body>
-    <div>
+    <header class="hero">
       <div class="container">
-        <main class="intro">
+        <div class="intro">
           <h1 class="title">
             Hello there,
             <br /> I'm <em>Cody Swartz</em>
@@ -30,8 +42,10 @@ const currentYear = new Date().getFullYear();
             class="snowboarder"
             alt="snowboarder avatar giving a thumbs up"
             src="/images/snowboarder.svg"
+            width="200"
+            height="240"
           />
-        </main>
+        </div>
 
         <aside class="links">
           <LinkSection
@@ -83,10 +97,132 @@ const currentYear = new Date().getFullYear();
           />
         </aside>
       </div>
+    </header>
 
-      <div class="container">
+    <div class="page">
+      <nav class="section-nav" aria-label="Sections">
+        <ul class="section-nav-list">
+          {
+            SECTIONS.map(({ id, label }) => (
+              <li>
+                <a class={`section-link section-link-${id}`} href={`#${id}`}>
+                  {label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="section-nav-contact">
+          {
+            CONTACT_LINKS.map(({ title, url }) => (
+              <li>
+                <a href={url}>{title}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <main>
+        <section id="work" class="section" aria-labelledby="work-title">
+          <h2 id="work-title" class="section-title">Work</h2>
+          <div class="section-body">
+            <WorkList title="Roles" entries={ROLES} />
+            <WorkList title="Projects" entries={PROJECTS} layout="grid" />
+          </div>
+        </section>
+
+        <section id="journey" class="section" aria-labelledby="journey-title">
+          <h2 id="journey-title" class="section-title">Journey</h2>
+          <div class="section-body">
+            <table class="journey">
+              <thead class="visually-hidden">
+                <tr>
+                  <th scope="col">Years</th>
+                  <th scope="col">Role</th>
+                  <th scope="col">Where</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  JOURNEY.map(({ years, role, place }) => (
+                    <tr>
+                      <td class="journey-years">{years}</td>
+                      <td class="journey-role">{role}</td>
+                      <td class="journey-place">{place}</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+            <p class="journey-archive">
+              The old portfolio, 2011 to 2017:{" "}
+              <a href="/wp">Last Decade's Site</a>
+            </p>
+          </div>
+        </section>
+
+        <section
+          id="community"
+          class="section"
+          aria-labelledby="community-title"
+        >
+          <h2 id="community-title" class="section-title">Community</h2>
+          <div class="section-body">
+            <ul class="community">
+              {
+                COMMUNITY.map(({ role, name, years, detail, link }) => (
+                  <li class="community-item">
+                    <h3 class="community-name">{name}</h3>
+                    <p class="meta">
+                      <span>{role}</span>
+                      {years && <span>{years}</span>}
+                    </p>
+                    <p class="community-detail">
+                      {detail}
+                      {link && (
+                        <>
+                          {" "}
+                          <a href={link.url}>{link.title}</a>
+                        </>
+                      )}
+                    </p>
+                  </li>
+                ))
+              }
+            </ul>
+            <h3 class="upstream-title">Merged upstream</h3>
+            <ul class="upstream">
+              {
+                UPSTREAM.map(({ title, url }) => (
+                  <li>
+                    <a href={url}>{title}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+
+        <section id="contact" class="section" aria-labelledby="contact-title">
+          <h2 id="contact-title" class="section-title">Contact</h2>
+          <div class="section-body">
+            <ul class="contact-links">
+              {
+                CONTACT_LINKS.map(({ title, url }) => (
+                  <li>
+                    <a href={url}>{title}</a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </section>
+      </main>
+
+      <footer class="page-footer">
         <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
-      </div>
+      </footer>
     </div>
   </body>
 </html>
@@ -95,6 +231,15 @@ const currentYear = new Date().getFullYear();
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
   @use "../styles/fonts" as *;
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(/images/mountains.svg) no-repeat center bottom;
+    background-size: 150% auto;
+  }
 
   .container {
     padding: 40px 80px;
@@ -132,6 +277,7 @@ const currentYear = new Date().getFullYear();
   .snowboarder {
     width: 200px;
     max-width: 100%;
+    height: auto;
   }
 
   .intro {
@@ -158,6 +304,344 @@ const currentYear = new Date().getFullYear();
 
     @media screen and (max-width: $breakpoint-mobile) {
       width: 100%;
+    }
+  }
+
+  $nav-height: 52px;
+  $section-ids: work, journey, community, contact;
+
+  @mixin current-link {
+    color: $dark;
+    box-shadow: inset 0 -3px 0 $orange;
+  }
+
+  @keyframes nav-current {
+    from,
+    to {
+      @include current-link;
+    }
+  }
+
+  .page {
+    timeline-scope: --work, --journey, --community, --contact;
+  }
+
+  .section-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    gap: 24px;
+    height: $nav-height;
+    padding: 0 80px;
+    background: white;
+    border-bottom: 1px solid $rule;
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    ul {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      color: $muted;
+      font-weight: 500;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 0 16px;
+      gap: 12px;
+
+      ul {
+        gap: 11px;
+      }
+
+      li {
+        font-size: 13px;
+      }
+    }
+
+    @media screen and (max-width: $breakpoint-phone-narrow) {
+      padding: 0 12px;
+      gap: 9px;
+
+      ul {
+        gap: 8px;
+      }
+    }
+  }
+
+  .section-nav-contact {
+    a {
+      color: $dark;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      li:last-child {
+        display: none;
+      }
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .section-link {
+      animation: nav-current linear none;
+      animation-range: cover 0% cover 100%;
+    }
+
+    @each $id in $section-ids {
+      ##{$id} {
+        view-timeline: --#{$id} block;
+        view-timeline-inset: 40% 59%;
+      }
+
+      .section-link-#{$id} {
+        animation-timeline: --#{$id};
+      }
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    @each $id in $section-ids {
+      .page:has(##{$id}:target) .section-link-#{$id} {
+        @include current-link;
+      }
+    }
+  }
+
+  .section {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    align-content: start;
+    gap: 0 40px;
+    padding: 72px 80px;
+    border-top: 1px solid $rule;
+    scroll-margin-top: $nav-height;
+    counter-increment: section;
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile) {
+      grid-template-columns: minmax(0, 1fr);
+      padding: 56px 80px;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 40px 20px;
+    }
+  }
+
+  .section-title {
+    align-self: start;
+    position: sticky;
+    top: $nav-height + 24px;
+    font-family: $font-stack;
+    font-size: 44px;
+
+    &::before {
+      content: counter(section, decimal-leading-zero);
+      display: block;
+      margin-bottom: 8px;
+      color: $orange-text;
+      font-family: $font-stack2;
+      font-size: 14px;
+      font-weight: bold;
+      letter-spacing: 0.08em;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile) {
+      position: static;
+      margin-bottom: 24px;
+      font-size: 40px;
+    }
+  }
+
+  .section-body {
+    min-width: 0;
+
+    p,
+    li {
+      font-size: 16px;
+      line-height: 1.5;
+      padding-bottom: 0;
+    }
+
+    a {
+      text-decoration: underline;
+      text-decoration-color: $orange;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
+    }
+  }
+
+  .meta {
+    span {
+      color: $muted;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    span + span::before {
+      content: "\00b7";
+      margin: 0 0.5em;
+    }
+  }
+
+  .journey {
+    width: 100%;
+    max-width: 860px;
+    border-collapse: collapse;
+    font-size: 16px;
+
+    td {
+      padding: 10px 16px 10px 0;
+      border-top: 1px solid $rule;
+      vertical-align: top;
+      line-height: 1.4;
+    }
+
+    tr:last-child td {
+      border-bottom: 1px solid $rule;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      tr {
+        display: grid;
+        grid-template-columns: 104px minmax(0, 1fr);
+        padding: 10px 0;
+        border-top: 1px solid $rule;
+      }
+
+      td,
+      tr:last-child td {
+        padding: 0;
+        border: 0;
+      }
+
+      .journey-place {
+        grid-column: 2;
+      }
+
+      tr:last-child {
+        border-bottom: 1px solid $rule;
+      }
+    }
+  }
+
+  .journey-years {
+    width: 136px;
+    color: $muted;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      width: auto;
+      font-size: 14px;
+    }
+  }
+
+  .journey-role {
+    font-weight: 500;
+  }
+
+  .journey-archive {
+    margin-top: 16px;
+    color: $muted;
+  }
+
+  .community {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 40px;
+    list-style: none;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+  }
+
+  .community-name {
+    font-family: $font-stack;
+    font-size: 24px;
+    margin-bottom: 4px;
+  }
+
+  .community-detail {
+    margin-top: 6px;
+  }
+
+  .upstream-title {
+    margin: 36px 0 8px;
+    color: $muted;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .upstream {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    list-style: none;
+  }
+
+  #contact {
+    min-height: 60vh;
+    background: $dark;
+    color: white;
+    border-top: 0;
+
+    .section-title {
+      color: white;
+
+      &::before {
+        color: $orange;
+      }
+    }
+  }
+
+  .contact-links {
+    list-style: none;
+
+    li {
+      font-family: $font-stack;
+      font-size: 56px;
+      line-height: 1.15;
+
+      @media screen and (max-width: $breakpoint-mobile-small) {
+        font-size: 40px;
+      }
+    }
+
+    a {
+      font-weight: bold;
+    }
+  }
+
+  .page-footer {
+    padding: 24px 80px 40px;
+    background: $dark;
+    color: $light-muted;
+    font-size: 14px;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 20px;
     }
   }
 </style>
