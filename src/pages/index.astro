@@ -1,5 +1,10 @@
 ---
 import LinkSection from "../components/LinkSection.astro";
+import WorkList from "../components/WorkList.astro";
+import { COMMUNITY, UPSTREAM } from "../data/community";
+import { CONTACT_LINKS } from "../data/contact";
+import { JOURNEY } from "../data/journey";
+import { PROJECTS, ROLES } from "../data/work";
 import "../styles/globals.scss";
 
 const currentYear = new Date().getFullYear();
@@ -105,15 +110,50 @@ const SECTIONS = [
             ))
           }
         </ul>
+        <ul class="section-nav-contact">
+          {
+            CONTACT_LINKS.map(({ title, url }) => (
+              <li>
+                <a href={url}>{title}</a>
+              </li>
+            ))
+          }
+        </ul>
       </nav>
 
       <main>
         <section id="work" class="section" aria-labelledby="work-title">
           <h2 id="work-title" class="section-title">Work</h2>
+          <WorkList title="Roles" entries={ROLES} />
+          <WorkList title="Projects" entries={PROJECTS} />
         </section>
 
         <section id="journey" class="section" aria-labelledby="journey-title">
           <h2 id="journey-title" class="section-title">Journey</h2>
+          <table class="journey">
+            <thead class="visually-hidden">
+              <tr>
+                <th scope="col">Years</th>
+                <th scope="col">Role</th>
+                <th scope="col">Where</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                JOURNEY.map(({ years, role, place }) => (
+                  <tr>
+                    <td class="journey-years">{years}</td>
+                    <td class="journey-role">{role}</td>
+                    <td class="journey-place">{place}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+          <p class="journey-archive">
+            The old portfolio, 2011 to 2017:
+            <a href="/wp">Last Decade's Site</a>
+          </p>
         </section>
 
         <section
@@ -122,10 +162,51 @@ const SECTIONS = [
           aria-labelledby="community-title"
         >
           <h2 id="community-title" class="section-title">Community</h2>
+          <ul class="community">
+            {
+              COMMUNITY.map(({ role, name, years, detail, link }) => (
+                <li class="community-item">
+                  <h3 class="community-name">{name}</h3>
+                  <p class="meta">
+                    <span>{role}</span>
+                    {years && <span>{years}</span>}
+                  </p>
+                  <p class="community-detail">
+                    {detail}
+                    {link && (
+                      <>
+                        {" "}
+                        <a href={link.url}>{link.title}</a>
+                      </>
+                    )}
+                  </p>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="upstream">
+            <span class="upstream-label">Merged upstream:</span>
+            {
+              UPSTREAM.map(({ title, url }) => (
+                <a class="upstream-link" href={url}>
+                  {title}
+                </a>
+              ))
+            }
+          </p>
         </section>
 
         <section id="contact" class="section" aria-labelledby="contact-title">
           <h2 id="contact-title" class="section-title">Contact</h2>
+          <ul class="contact-links">
+            {
+              CONTACT_LINKS.map(({ title, url }) => (
+                <li>
+                  <a href={url}>{title}</a>
+                </li>
+              ))
+            }
+          </ul>
         </section>
       </main>
 

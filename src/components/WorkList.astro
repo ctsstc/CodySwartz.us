@@ -1,0 +1,35 @@
+---
+import type { WorkEntry } from "../data/work";
+
+interface Props {
+  title: string;
+  entries: WorkEntry[];
+}
+
+const { title, entries } = Astro.props;
+---
+
+<h3 class="group-title">{title}</h3>
+<ol class="work-list">
+  {
+    entries.map(({ outcome, name, role, years, detail, stack, links }) => (
+      <li class="work-item">
+        <h4 class="work-outcome">{outcome}</h4>
+        <p class="work-meta">
+          <span class="work-name">{name}</span>
+          <span>{role}</span>
+          <span>{years}</span>
+        </p>
+        {detail && <p class="work-detail">{detail}</p>}
+        {stack && <p class="work-stack">{stack.join(", ")}</p>}
+        {links && (
+          <p class="work-links">
+            {links.map(({ title, url }) => (
+              <a href={url}>{title}</a>
+            ))}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ol>
