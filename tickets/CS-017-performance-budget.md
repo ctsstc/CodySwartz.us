@@ -19,3 +19,12 @@ People do check. Baseline on 2026-11-30 (Lighthouse, mobile, live site): Perform
 - [ ] No render-blocking requests
 - [ ] Images have explicit width and height
 - [ ] Client JavaScript only where a feature needs it (baseline wastes 166 KiB of unused script)
+
+## Notes
+
+First Cloudflare preview on 2026-12-01 (Lighthouse, mobile): Performance 94, Accessibility 89, Best Practices 100. The lost points are layout shift, CLS 0.146. A layout-shift trace on the preview shows two moves:
+
+- 0.144 when `snowboarder.svg` arrives. The `<img>` has no `width` and `height`, so on narrow screens the links column under it is pushed down.
+- 0.018 when the web fonts arrive (CS-016).
+
+A local server hides both because everything loads before first paint. SEO reads low on every preview because Cloudflare serves them with `noindex`, so score SEO on production or a local build.

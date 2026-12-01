@@ -18,4 +18,4 @@ The repo bundles Avenir Next LT Pro and Founders Grotesk. Confirm the web licenc
 
 - [ ] Licences confirmed, or the fonts replaced with open or system faces
 - [ ] `font-display: swap` and a preload for the heading face
-- [ ] No references to missing files
+- [x] No references to missing files
