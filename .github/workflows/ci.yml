@@ -45,3 +45,36 @@ jobs:
       - name: Build
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: bun run build
+
+  lighthouse:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+
+      - run: bun install --frozen-lockfile
+
+      - id: build
+        run: bun run build
+
+      - name: Lighthouse mobile
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: bun run lighthouse:mobile
+
+      - name: Lighthouse desktop
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: bun run lighthouse:desktop
+
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports/
+          retention-days: 14

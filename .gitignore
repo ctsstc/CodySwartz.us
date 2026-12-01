@@ -2,6 +2,7 @@ dist/
 .astro/
 node_modules/
 .wrangler/
+.lighthouseci/
 .dev.vars*
 
 npm-debug.log*
