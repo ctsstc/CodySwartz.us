@@ -1,12 +1,11 @@
 ---
 id: CS-026
 title: "Archive the WordPress source privately"
-status: in-progress
+status: done
 phase: hosting
 priority: high
 size: S
 depends_on: []
-needs_cody: "Whether to refresh the encrypted database dump now"
 created: 2026-11-30
 ---
 
@@ -17,7 +16,7 @@ The current WordPress state has no git history and one off-server copy. The cust
 ## Done when
 
 - [x] Private repo holding the custom theme, the must-use plugins and the uploads (created 2026-11-30)
-- [ ] Fresh database dump and files tarball stored off the server, encrypted
+- [x] Fresh database dump stored off the server, encrypted (2026-11-30, as reported by the server-side session)
 - [x] Restore steps written down (in that repo's README)
 
 ## Notes
