@@ -1,2 +1,4 @@
-$font-stack: "Founders Grotesk", Helvetica, sans-serif;
-$font-stack2: "Avenir Next LT Pro", Helvetica, sans-serif;
+$font-stack:
+  "Founders Grotesk", "Founders Grotesk Fallback", Helvetica, sans-serif;
+$font-stack2:
+  "Avenir Next LT Pro", "Avenir Next LT Pro Fallback", Helvetica, sans-serif;
