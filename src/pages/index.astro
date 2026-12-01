@@ -3,6 +3,15 @@ import LinkSection from "../components/LinkSection.astro";
 import "../styles/globals.scss";
 
 const currentYear = new Date().getFullYear();
+
+const profiles = [
+  { title: "LinkedIn", url: "https://www.linkedin.com/in/codyswartz/" },
+  { title: "GitHub", url: "https://github.com/ctsstc" },
+  {
+    title: "StackOverflow",
+    url: "https://stackoverflow.com/users/349659/cts-ae",
+  },
+];
 ---
 
 <html lang="en">
@@ -54,20 +63,7 @@ const currentYear = new Date().getFullYear();
             ]}
           />
 
-          <LinkSection
-            header="Social & Community"
-            links={[
-              {
-                title: "LinkedIn",
-                url: "https://www.linkedin.com/in/codyswartz/",
-              },
-              { title: "GitHub", url: "https://github.com/ctsstc" },
-              {
-                title: "StackOverflow",
-                url: "https://stackoverflow.com/users/349659/cts-ae",
-              },
-            ]}
-          />
+          <LinkSection header="Social & Community" links={profiles} />
 
           <LinkSection
             header="Side Projects & Dreams"
