@@ -2,6 +2,7 @@
 import LinkSection from "../components/LinkSection.astro";
 import Section from "../components/Section.astro";
 import SiteNav from "../components/SiteNav.astro";
+import { SOCIAL_LINKS } from "../data/links";
 import { SECTIONS, timelineName } from "../data/sections";
 import "../styles/globals.scss";
 
@@ -50,20 +51,7 @@ const timelineScope = SECTIONS.map(({ id }) => timelineName(id)).join(", ");
               ]}
             />
 
-            <LinkSection
-              header="Social & Community"
-              links={[
-                {
-                  title: "LinkedIn",
-                  url: "https://www.linkedin.com/in/codyswartz/",
-                },
-                { title: "GitHub", url: "https://github.com/ctsstc" },
-                {
-                  title: "StackOverflow",
-                  url: "https://stackoverflow.com/users/349659/cts-ae",
-                },
-              ]}
-            />
+            <LinkSection header="Social & Community" links={SOCIAL_LINKS} />
 
             <LinkSection
               header="Side Projects & Dreams"
