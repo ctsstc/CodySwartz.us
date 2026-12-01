@@ -1,0 +1,15 @@
+---
+import { SOCIAL_LINKS } from "../data/links";
+---
+
+<ul class="contact">
+  {
+    SOCIAL_LINKS.map(({ title, url }) => (
+      <li class="item">
+        <a class="link" href={url}>
+          {title}
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,17 @@
+---
+import { JOURNEY } from "../data/journey";
+---
+
+<ol class="timeline">
+  {
+    JOURNEY.map(({ year, title, line }) => (
+      <li class="step">
+        <p class="year">{year}</p>
+        <div class="body">
+          <h3 class="title">{title}</h3>
+          <p class="line">{line}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>

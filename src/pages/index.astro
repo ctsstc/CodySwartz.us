@@ -1,7 +1,11 @@
 ---
+import CommunityList from "../components/CommunityList.astro";
+import ContactLinks from "../components/ContactLinks.astro";
 import LinkSection from "../components/LinkSection.astro";
 import Section from "../components/Section.astro";
 import SiteNav from "../components/SiteNav.astro";
+import Timeline from "../components/Timeline.astro";
+import WorkGrid from "../components/WorkGrid.astro";
 import { SOCIAL_LINKS } from "../data/links";
 import { SECTIONS, timelineName } from "../data/sections";
 import "../styles/globals.scss";
@@ -85,22 +89,30 @@ const timelineScope = SECTIONS.map(({ id }) => timelineName(id)).join(", ");
           id="work"
           title="Work"
           intro="Things I have built, at work and on my own time."
-        />
+        >
+          <WorkGrid />
+        </Section>
         <Section
           id="journey"
           title="Journey"
           intro="The roles, schools and turning points that got me here."
-        />
+        >
+          <Timeline />
+        </Section>
         <Section
           id="community"
           title="Community"
           intro="Meetups, a convention, and fixes to the open source tools I use."
-        />
+        >
+          <CommunityList />
+        </Section>
         <Section
           id="contact"
           title="Contact"
           intro="The best places to find me online."
-        />
+        >
+          <ContactLinks />
+        </Section>
       </div>
     </main>
 

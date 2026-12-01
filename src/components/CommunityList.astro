@@ -1,0 +1,23 @@
+---
+import { COMMUNITY } from "../data/community";
+---
+
+<div class="groups">
+  {
+    COMMUNITY.map(({ heading, items }) => (
+      <div class="group">
+        <h3 class="heading">{heading}</h3>
+        <ul class="list">
+          {items.map(({ name, line, url }) => (
+            <li class="item">
+              <a class="name" href={url}>
+                {name}
+              </a>
+              <span class="line">{line}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

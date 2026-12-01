@@ -1,0 +1,30 @@
+---
+import { WORK } from "../data/work";
+---
+
+<ul class="grid">
+  {
+    WORK.map(({ name, kind, when, line, link }) => (
+      <li class="card">
+        <p class="meta">
+          {kind}, {when}
+        </p>
+        <h3 class="name">
+          {link ? (
+            <a class="name-link" href={link.url}>
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </h3>
+        <p class="line">{line}</p>
+        {link && (
+          <p class="destination" aria-hidden="true">
+            {link.label}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
