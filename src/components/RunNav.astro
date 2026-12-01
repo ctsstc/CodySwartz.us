@@ -1,0 +1,104 @@
+---
+import { SECTIONS, timelineName } from "../data/sections";
+---
+
+<nav class="run-nav" aria-label="Sections">
+  <a class="home" href="#top">Cody Swartz</a>
+  <ul class="stops">
+    {
+      SECTIONS.map((section) => (
+        <li>
+          <a
+            class={`stop stop-${section.id}`}
+            href={`#${section.id}`}
+            style={`animation-timeline: ${timelineName(section.id)}`}
+          >
+            {section.label}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style lang="scss">
+  @use "../styles/breakpoints" as *;
+  @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
+
+  .run-nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    height: 56px;
+    padding: 0 80px;
+    background: white;
+    border-bottom: 2px solid $snow-edge;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 0 8px;
+    }
+  }
+
+  .home {
+    font-family: $font-stack;
+    font-size: 22px;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      display: none;
+    }
+  }
+
+  .stops {
+    display: flex;
+    list-style: none;
+    gap: 4px;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
+  .stop {
+    display: block;
+    padding: 16px 10px 14px;
+    border-bottom: 4px solid transparent;
+    font-size: 15px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 16px 4px 14px;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .stop {
+      animation: current-stop linear;
+      animation-range: cover 0% cover 100%;
+    }
+  }
+
+  @supports not (animation-timeline: view()) {
+    :global(body:has(#work:target)) .stop-work,
+    :global(body:has(#journey:target)) .stop-journey,
+    :global(body:has(#community:target)) .stop-community,
+    :global(body:has(#contact:target)) .stop-contact {
+      border-bottom-color: $orange;
+    }
+  }
+
+  @keyframes current-stop {
+    from,
+    to {
+      border-bottom-color: $orange;
+    }
+  }
+</style>

@@ -39,14 +39,7 @@
 body {
   font: 100% $font-stack2;
   color: $dark;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background: url(/images/mountains.svg) no-repeat scroll center center white;
-  background-size: 150% auto;
-  background-position: center bottom;
+  background: white;
 }
 
 a {
@@ -85,4 +78,13 @@ h6 {
   color: $dark;
   line-height: 100%;
   opacity: 0.99;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }

@@ -1,0 +1,206 @@
+---
+import { COMMUNITY, UPSTREAM } from "../data/run";
+---
+
+<p class="lede">
+  The lodge at the bottom of the run: groups I help run, and fixes I send
+  upstream to the tools I use.
+</p>
+
+<ul class="board">
+  {
+    COMMUNITY.map((group) => (
+      <li class="notice">
+        <h3>{group.name}</h3>
+        <p class="role">
+          {group.role}
+          {group.years && <span>, {group.years}</span>}
+        </p>
+        <p class="detail">{group.detail}</p>
+        {group.link && <a href={group.link.url}>{group.link.title}</a>}
+      </li>
+    ))
+  }
+</ul>
+
+<h3 class="upstream-title">Fixes sent upstream</h3>
+<ul class="upstream">
+  {
+    UPSTREAM.map((fix) => (
+      <li>
+        <a href={fix.url}>{fix.project}</a>
+        <span class="what">{fix.what}</span>
+        <span class="year">{fix.year}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style lang="scss">
+  @use "../styles/breakpoints" as *;
+  @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
+
+  .lede {
+    max-width: 560px;
+    padding-bottom: 32px;
+    font-size: 18px;
+    line-height: 1.5;
+  }
+
+  .board {
+    display: grid;
+    gap: 28px 20px;
+    padding: 28px 16px 20px;
+    list-style: none;
+    border: 10px solid $wood;
+    border-radius: 8px;
+    background-color: $cork;
+    background-image:
+      radial-gradient(rgb(0 0 0 / 0.08) 1px, transparent 1.5px),
+      radial-gradient(rgb(255 255 255 / 0.12) 1px, transparent 1.5px);
+    background-size:
+      9px 9px,
+      13px 13px;
+    background-position:
+      0 0,
+      4px 6px;
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.25);
+
+    @media screen and (min-width: $breakpoint-mobile-small) {
+      grid-template-columns: repeat(2, 1fr);
+      padding: 36px 28px 28px;
+    }
+
+    @media screen and (min-width: $breakpoint-mobile) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .notice {
+    position: relative;
+    padding: 18px 16px 16px;
+    background: $paper;
+    box-shadow: 0 3px 6px rgb(0 0 0 / 0.2);
+    font-size: 16px;
+    transform: rotate(-1deg);
+
+    &:nth-child(even) {
+      transform: rotate(1.2deg);
+    }
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      width: 16px;
+      height: 16px;
+      margin-left: -8px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 35% 35%,
+        #ffd27a,
+        $orange 60%,
+        #c77800
+      );
+      box-shadow: 0 2px 2px rgb(0 0 0 / 0.3);
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    a {
+      display: inline-block;
+      margin-top: 8px;
+      font-size: 16px;
+      text-decoration: underline;
+      text-decoration-color: $orange;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .role {
+    padding: 4px 0 0;
+    color: $muted;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+  }
+
+  .detail {
+    padding: 6px 0 0;
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .upstream-title {
+    margin: 48px 0 0;
+    padding: 10px 16px;
+    width: fit-content;
+    border-radius: 6px 6px 0 0;
+    background: $wood;
+    color: white;
+    font-size: 18px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .upstream {
+    list-style: none;
+    padding: 8px 16px;
+    border: 8px solid $wood;
+    border-radius: 0 8px 8px 8px;
+    background: $pine;
+    color: white;
+
+    li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2px 16px;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgb(255 255 255 / 0.3);
+      font-size: 16px;
+      line-height: 1.4;
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      @media screen and (min-width: $breakpoint-mobile-small) {
+        grid-template-columns: 220px 1fr auto;
+      }
+    }
+
+    a {
+      text-decoration: underline;
+      text-decoration-color: $orange;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .what {
+      grid-column: 1 / -1;
+      grid-row: 2;
+
+      @media screen and (min-width: $breakpoint-mobile-small) {
+        grid-column: 2;
+        grid-row: 1;
+      }
+    }
+
+    .year {
+      grid-column: 2;
+      grid-row: 1;
+      font-family: $font-stack;
+      color: $glow;
+
+      @media screen and (min-width: $breakpoint-mobile-small) {
+        grid-column: 3;
+      }
+    }
+  }
+</style>

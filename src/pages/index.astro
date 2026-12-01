@@ -1,5 +1,14 @@
 ---
+import CommunitySection from "../components/CommunitySection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import JourneySection from "../components/JourneySection.astro";
 import LinkSection from "../components/LinkSection.astro";
+import Pines from "../components/Pines.astro";
+import Ridge from "../components/Ridge.astro";
+import Sprites from "../components/Sprites.astro";
+import WorkSection from "../components/WorkSection.astro";
+import RunNav from "../components/RunNav.astro";
+import { TIMELINE_SCOPE_STYLE, viewTimelineStyle } from "../data/sections";
 import "../styles/globals.scss";
 
 const currentYear = new Date().getFullYear();
@@ -12,82 +21,157 @@ const currentYear = new Date().getFullYear();
     <link rel="icon" href="/images/favicon.png" />
     <title>Cody Swartz</title>
   </head>
-  <body>
-    <div>
-      <div class="container">
-        <main class="intro">
-          <h1 class="title">
-            Hello there,
-            <br /> I'm <em>Cody Swartz</em>
-          </h1>
+  <body style={TIMELINE_SCOPE_STYLE}>
+    <Sprites />
+    <header class="hero" id="top">
+      <div>
+        <div class="container">
+          <div class="intro">
+            <h1 class="title">
+              Hello there,
+              <br /> I'm <em>Cody Swartz</em>
+            </h1>
 
-          <p>
-            I'm a senior developer born and raised in Bend, Oregon. When I'm not
-            busy working, I like to snowboard, play video games, or travel
-            around. I am currently working with the Uptech Studio crew.
-          </p>
-          <img
-            class="snowboarder"
-            alt="snowboarder avatar giving a thumbs up"
-            src="/images/snowboarder.svg"
-          />
-        </main>
+            <p>
+              I'm a senior developer born and raised in Bend, Oregon. When I'm
+              not busy working, I like to snowboard, play video games, or travel
+              around. I am currently working with the Uptech Studio crew.
+            </p>
+            <img
+              class="snowboarder"
+              alt="snowboarder avatar giving a thumbs up"
+              src="/images/snowboarder.svg"
+              width="200"
+              height="240"
+            />
+          </div>
 
-        <aside class="links">
-          <LinkSection
-            header="What I'm Working On"
-            links={[
-              { title: "Uptech Studio", url: "https://upte.ch/" },
-              {
-                title: "Discord Chat with Logic Happens",
-                url: "https://github.com/LogicHappens",
-              },
-            ]}
-          />
+          <aside class="links">
+            <LinkSection
+              header="What I'm Working On"
+              links={[
+                { title: "Uptech Studio", url: "https://upte.ch/" },
+                {
+                  title: "Discord Chat with Logic Happens",
+                  url: "https://github.com/LogicHappens",
+                },
+              ]}
+            />
 
-          <LinkSection
-            header="Social & Community"
-            links={[
-              {
-                title: "LinkedIn",
-                url: "https://www.linkedin.com/in/codyswartz/",
-              },
-              { title: "GitHub", url: "https://github.com/ctsstc" },
-              {
-                title: "StackOverflow",
-                url: "https://stackoverflow.com/users/349659/cts-ae",
-              },
-            ]}
-          />
+            <LinkSection
+              header="Social & Community"
+              links={[
+                {
+                  title: "LinkedIn",
+                  url: "https://www.linkedin.com/in/codyswartz/",
+                },
+                { title: "GitHub", url: "https://github.com/ctsstc" },
+                {
+                  title: "StackOverflow",
+                  url: "https://stackoverflow.com/users/349659/cts-ae",
+                },
+              ]}
+            />
 
-          <LinkSection
-            header="Side Projects & Dreams"
-            links={[
-              {
-                title: "Kumoricon Website & IT Crew",
-                url: "https://www.kumoricon.org/",
-              },
-              { title: "Happy Hour" },
-              { title: "EZ Menu & Delivery" },
-            ]}
-          />
+            <LinkSection
+              header="Side Projects & Dreams"
+              links={[
+                {
+                  title: "Kumoricon Website & IT Crew",
+                  url: "https://www.kumoricon.org/",
+                },
+                { title: "Happy Hour" },
+                { title: "EZ Menu & Delivery" },
+              ]}
+            />
 
-          <LinkSection
-            header="Places to Go & Things to See"
-            links={[{ title: "Escape this continent" }]}
-          />
+            <LinkSection
+              header="Places to Go & Things to See"
+              links={[{ title: "Escape this continent" }]}
+            />
 
-          <LinkSection
-            header="Classically Trained"
-            links={[{ title: "Last Decade's Site", url: "/wp" }]}
-          />
-        </aside>
+            <LinkSection
+              header="Classically Trained"
+              links={[{ title: "Last Decade's Site", url: "/wp" }]}
+            />
+          </aside>
+        </div>
       </div>
+    </header>
 
-      <div class="container">
-        <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
-      </div>
-    </div>
+    <RunNav />
+
+    <main class="run">
+      <section
+        class="section work"
+        id="work"
+        aria-labelledby="work-title"
+        style={viewTimelineStyle("work")}
+      >
+        <div class="inner">
+          <header class="section-head">
+            <p class="kicker">Upper mountain</p>
+            <h2 id="work-title">Work</h2>
+          </header>
+          <WorkSection />
+        </div>
+        <Pines side="left" count={3} />
+        <Pines side="right" count={4} />
+      </section>
+
+      <section
+        class="section journey"
+        id="journey"
+        aria-labelledby="journey-title"
+        style={viewTimelineStyle("journey")}
+      >
+        <div class="inner">
+          <header class="section-head">
+            <p class="kicker">The long run</p>
+            <h2 id="journey-title">Journey</h2>
+          </header>
+          <JourneySection />
+        </div>
+        <Pines side="left" count={5} />
+        <Pines side="right" count={3} />
+      </section>
+
+      <Ridge />
+
+      <section
+        class="section community"
+        id="community"
+        aria-labelledby="community-title"
+        style={viewTimelineStyle("community")}
+      >
+        <div class="inner">
+          <header class="section-head">
+            <p class="kicker">The lodge</p>
+            <h2 id="community-title">Community</h2>
+          </header>
+          <CommunitySection />
+        </div>
+      </section>
+
+      <section
+        class="section contact"
+        id="contact"
+        aria-labelledby="contact-title"
+        style={viewTimelineStyle("contact")}
+      >
+        <div class="inner">
+          <header class="section-head">
+            <p class="kicker">Base area</p>
+            <h2 id="contact-title">Contact</h2>
+          </header>
+          <ContactSection />
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
+    </footer>
   </body>
 </html>
 
@@ -95,6 +179,16 @@ const currentYear = new Date().getFullYear();
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
   @use "../styles/fonts" as *;
+
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(/images/mountains.svg) no-repeat scroll center center white;
+    background-size: 150% auto;
+    background-position: center bottom;
+  }
 
   .container {
     padding: 40px 80px;
@@ -132,6 +226,7 @@ const currentYear = new Date().getFullYear();
   .snowboarder {
     width: 200px;
     max-width: 100%;
+    height: auto;
   }
 
   .intro {
@@ -159,5 +254,88 @@ const currentYear = new Date().getFullYear();
     @media screen and (max-width: $breakpoint-mobile) {
       width: 100%;
     }
+  }
+
+  .section {
+    position: relative;
+    padding: 72px 20px;
+    scroll-margin-top: 56px;
+    view-timeline-axis: block;
+    view-timeline-inset: 35% 64%;
+    overflow: clip;
+
+    @media screen and (min-width: $breakpoint-mobile-small) {
+      padding: 96px 40px;
+    }
+  }
+
+  .inner {
+    position: relative;
+    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .section-head {
+    margin-bottom: 24px;
+
+    h2 {
+      font-family: $font-stack;
+      font-size: 48px;
+
+      @media screen and (min-width: $breakpoint-mobile-small) {
+        font-size: 64px;
+      }
+    }
+  }
+
+  .kicker {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: $sign;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .work {
+    background: linear-gradient(white, $snow);
+  }
+
+  .journey {
+    padding-bottom: calc(clamp(64px, 12vw, 160px) + 48px);
+    background: $snow;
+  }
+
+  .community {
+    background: linear-gradient($snow-deep, $snow);
+  }
+
+  .contact {
+    padding-bottom: 0;
+    background: linear-gradient($snow, $snow-deep 40%, $ice);
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 0;
+      height: 40px;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: white;
+    }
+  }
+
+  .footer {
+    padding: 24px 20px 32px;
+    background: white;
+    text-align: center;
+    font-size: 15px;
   }
 </style>
