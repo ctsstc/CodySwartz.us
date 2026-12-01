@@ -8,6 +8,14 @@ import Ridge from "../components/Ridge.astro";
 import Sprites from "../components/Sprites.astro";
 import WorkSection from "../components/WorkSection.astro";
 import RunNav from "../components/RunNav.astro";
+import {
+  description,
+  intro,
+  linkGroups,
+  name,
+  profiles,
+  title,
+} from "../data/home";
 import { RIDER_HOOK } from "../data/rider-hooks";
 import { TIMELINE_SCOPE_STYLE, viewTimelineStyle } from "../data/sections";
 import "../styles/globals.scss";
@@ -21,9 +29,6 @@ const SCHEMA = {
   person: "Person",
 };
 
-const title = "Cody Swartz, senior developer from Bend, Oregon";
-const description =
-  "Cody Swartz is a senior developer born and raised in Bend, Oregon, who likes to snowboard, play video games and travel.";
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
 const socialImage = {
   url: new URL("/images/og-image.png", Astro.site).href,
@@ -34,15 +39,6 @@ const socialImage = {
 
 const currentYear = new Date().getFullYear();
 
-const profiles = [
-  { title: "LinkedIn", url: "https://www.linkedin.com/in/codyswartz/" },
-  { title: "GitHub", url: "https://github.com/ctsstc" },
-  {
-    title: "StackOverflow",
-    url: "https://stackoverflow.com/users/349659/cts-ae",
-  },
-];
-
 const structuredData = {
   "@context": SCHEMA.context,
   "@type": SCHEMA.profilePage,
@@ -51,7 +47,7 @@ const structuredData = {
   description,
   mainEntity: {
     "@type": SCHEMA.person,
-    name: "Cody Swartz",
+    name,
     url: canonicalUrl,
     jobTitle: "Senior Developer",
     sameAs: profiles.map(({ url }) => url),
@@ -77,7 +73,7 @@ const structuredData = {
 
     <meta property="og:type" content={OG_TYPE_WEBSITE} />
     <meta property="og:locale" content={OG_LOCALE} />
-    <meta property="og:site_name" content="Cody Swartz" />
+    <meta property="og:site_name" content={name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
@@ -106,14 +102,10 @@ const structuredData = {
           <div class="intro">
             <h1 class="title">
               Hello there,
-              <br /> I'm <em>Cody Swartz</em>
+              <br /> I'm <em>{name}</em>
             </h1>
 
-            <p>
-              I'm a senior developer born and raised in Bend, Oregon. When I'm
-              not busy working, I like to snowboard, play video games, or travel
-              around. These days I'm working with the Uptech Studio crew.
-            </p>
+            <p>{intro}</p>
             <img
               class="snowboarder"
               data-rider={RIDER_HOOK.avatar}
@@ -125,43 +117,9 @@ const structuredData = {
           </div>
 
           <aside class="links" data-rider={RIDER_HOOK.heroLinks}>
-            <LinkSection
-              header="What I'm Working On"
-              links={[
-                {
-                  title: "Uptech Studio",
-                  url: "https://www.uptechstudio.com/",
-                },
-                {
-                  title: "Discord Chat with Logic Happens",
-                  url: "https://github.com/LogicHappens",
-                },
-              ]}
-            />
-
-            <LinkSection header="Social & Community" links={profiles} />
-
-            <LinkSection
-              header="Side Projects & Dreams"
-              links={[
-                {
-                  title: "Kumoricon Website & IT Crew",
-                  url: "https://www.kumoricon.org/",
-                },
-                { title: "Happy Hour" },
-                { title: "EZ Menu & Delivery" },
-              ]}
-            />
-
-            <LinkSection
-              header="Places to Go & Things to See"
-              links={[{ title: "Escape this continent" }]}
-            />
-
-            <LinkSection
-              header="Classically Trained"
-              links={[{ title: "Last Decade's Site", url: "/wp" }]}
-            />
+            {linkGroups.map(({ header, links }) => (
+              <LinkSection header={header} links={links} />
+            ))}
           </aside>
         </div>
       </div>
