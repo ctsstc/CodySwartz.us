@@ -1,0 +1,31 @@
+---
+import { SOCIAL_LINKS } from "../data/links";
+---
+
+<ul class="contact">
+  {
+    SOCIAL_LINKS.map(({ title, url }) => (
+      <li class="item">
+        <a class="link" href={url}>
+          {title}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style lang="scss">
+  @use "../styles/fonts" as *;
+
+  .contact {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 40px;
+  }
+
+  .link {
+    font-family: $font-stack;
+    font-size: 32px;
+  }
+</style>

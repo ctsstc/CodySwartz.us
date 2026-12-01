@@ -36,17 +36,16 @@
   box-sizing: border-box;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 body {
   font: 100% $font-stack2;
   color: $dark;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background: url(/images/mountains.svg) no-repeat scroll center center white;
-  background-size: 150% auto;
-  background-position: center bottom;
+  background: white;
 }
 
 a {
@@ -58,6 +57,11 @@ a {
   &:hover {
     color: $orange;
     text-shadow: 1px 1px black;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $blue;
+    outline-offset: 2px;
   }
 }
 

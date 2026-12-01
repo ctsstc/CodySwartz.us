@@ -1,8 +1,17 @@
 ---
+import CommunityList from "../components/CommunityList.astro";
+import ContactLinks from "../components/ContactLinks.astro";
 import LinkSection from "../components/LinkSection.astro";
+import Section from "../components/Section.astro";
+import SiteNav from "../components/SiteNav.astro";
+import Timeline from "../components/Timeline.astro";
+import WorkGrid from "../components/WorkGrid.astro";
+import { SOCIAL_LINKS } from "../data/links";
+import { SECTIONS, timelineName } from "../data/sections";
 import "../styles/globals.scss";
 
 const currentYear = new Date().getFullYear();
+const timelineScope = SECTIONS.map(({ id }) => timelineName(id)).join(", ");
 ---
 
 <html lang="en">
@@ -13,81 +22,105 @@ const currentYear = new Date().getFullYear();
     <title>Cody Swartz</title>
   </head>
   <body>
-    <div>
-      <div class="container">
-        <main class="intro">
-          <h1 class="title">
-            Hello there,
-            <br /> I'm <em>Cody Swartz</em>
-          </h1>
+    <main id="top" class="page" style={`timeline-scope: ${timelineScope}`}>
+      <div class="hero">
+        <div class="container">
+          <div class="intro">
+            <h1 class="title">
+              Hello there,
+              <br /> I'm <em>Cody Swartz</em>
+            </h1>
 
-          <p>
-            I'm a senior developer born and raised in Bend, Oregon. When I'm not
-            busy working, I like to snowboard, play video games, or travel
-            around. I am currently working with the Uptech Studio crew.
-          </p>
-          <img
-            class="snowboarder"
-            alt="snowboarder avatar giving a thumbs up"
-            src="/images/snowboarder.svg"
-          />
-        </main>
+            <p>
+              I'm a senior developer born and raised in Bend, Oregon. When I'm not
+              busy working, I like to snowboard, play video games, or travel
+              around. I am currently working with the Uptech Studio crew.
+            </p>
+            <img
+              class="snowboarder"
+              alt="snowboarder avatar giving a thumbs up"
+              src="/images/snowboarder.svg"
+              width="200"
+              height="240"
+            />
+          </div>
 
-        <aside class="links">
-          <LinkSection
-            header="What I'm Working On"
-            links={[
-              { title: "Uptech Studio", url: "https://upte.ch/" },
-              {
-                title: "Discord Chat with Logic Happens",
-                url: "https://github.com/LogicHappens",
-              },
-            ]}
-          />
+          <aside class="links">
+            <LinkSection
+              header="What I'm Working On"
+              links={[
+                { title: "Uptech Studio", url: "https://upte.ch/" },
+                {
+                  title: "Discord Chat with Logic Happens",
+                  url: "https://github.com/LogicHappens",
+                },
+              ]}
+            />
 
-          <LinkSection
-            header="Social & Community"
-            links={[
-              {
-                title: "LinkedIn",
-                url: "https://www.linkedin.com/in/codyswartz/",
-              },
-              { title: "GitHub", url: "https://github.com/ctsstc" },
-              {
-                title: "StackOverflow",
-                url: "https://stackoverflow.com/users/349659/cts-ae",
-              },
-            ]}
-          />
+            <LinkSection header="Social & Community" links={SOCIAL_LINKS} />
 
-          <LinkSection
-            header="Side Projects & Dreams"
-            links={[
-              {
-                title: "Kumoricon Website & IT Crew",
-                url: "https://www.kumoricon.org/",
-              },
-              { title: "Happy Hour" },
-              { title: "EZ Menu & Delivery" },
-            ]}
-          />
+            <LinkSection
+              header="Side Projects & Dreams"
+              links={[
+                {
+                  title: "Kumoricon Website & IT Crew",
+                  url: "https://www.kumoricon.org/",
+                },
+                { title: "Happy Hour" },
+                { title: "EZ Menu & Delivery" },
+              ]}
+            />
 
-          <LinkSection
-            header="Places to Go & Things to See"
-            links={[{ title: "Escape this continent" }]}
-          />
+            <LinkSection
+              header="Places to Go & Things to See"
+              links={[{ title: "Escape this continent" }]}
+            />
 
-          <LinkSection
-            header="Classically Trained"
-            links={[{ title: "Last Decade's Site", url: "/wp" }]}
-          />
-        </aside>
+            <LinkSection
+              header="Classically Trained"
+              links={[{ title: "Last Decade's Site", url: "/wp" }]}
+            />
+          </aside>
+        </div>
       </div>
 
-      <div class="container">
-        <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
+      <SiteNav />
+
+      <div class="sections">
+        <Section
+          id="work"
+          title="Work"
+          intro="Things I have built, at work and on my own time."
+        >
+          <WorkGrid />
+        </Section>
+        <Section
+          id="journey"
+          title="Journey"
+          intro="The roles, schools and turning points that got me here."
+        >
+          <Timeline />
+        </Section>
+        <Section
+          id="community"
+          title="Community"
+          intro="Meetups, a convention, and fixes to the open source tools I use."
+        >
+          <CommunityList />
+        </Section>
+        <Section
+          id="contact"
+          title="Contact"
+          intro="The best places to find me online."
+        >
+          <ContactLinks />
+        </Section>
       </div>
-    </div>
+    </main>
+
+    <footer class="container footer">
+      <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
+    </footer>
   </body>
 </html>
 
@@ -95,6 +128,26 @@ const currentYear = new Date().getFullYear();
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
   @use "../styles/fonts" as *;
+  @use "../styles/layout" as *;
+
+  .hero {
+    min-height: calc(100svh - #{$nav-height});
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url(/images/mountains.svg) no-repeat center bottom;
+    background-size: 150% auto;
+  }
+
+  .sections {
+    max-width: $content-max-width;
+    margin: 0 auto;
+  }
+
+  .footer {
+    max-width: $content-max-width;
+    margin: 0 auto;
+  }
 
   .container {
     padding: 40px 80px;
@@ -132,6 +185,7 @@ const currentYear = new Date().getFullYear();
   .snowboarder {
     width: 200px;
     max-width: 100%;
+    height: auto;
   }
 
   .intro {

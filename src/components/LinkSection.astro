@@ -1,5 +1,5 @@
 ---
-type Link = { title: string; url?: string };
+import type { Link } from "../data/links";
 
 interface Props {
   header: string;
@@ -9,7 +9,7 @@ interface Props {
 const { header, links } = Astro.props;
 ---
 
-<h3 class="header">{header}</h3>
+<h2 class="header">{header}</h2>
 <ul class="links">
   {
     links.map(({ title, url }) => (

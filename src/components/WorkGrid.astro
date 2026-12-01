@@ -1,0 +1,99 @@
+---
+import { WORK } from "../data/work";
+---
+
+<ul class="grid">
+  {
+    WORK.map(({ name, kind, when, line, link }) => (
+      <li class="card">
+        <p class="meta">
+          {kind}, {when}
+        </p>
+        <h3 class="name">
+          {link ? (
+            <a class="name-link" href={link.url}>
+              {name}
+            </a>
+          ) : (
+            name
+          )}
+        </h3>
+        <p class="line">{line}</p>
+        {link && (
+          <p class="destination" aria-hidden="true">
+            {link.label}
+          </p>
+        )}
+      </li>
+    ))
+  }
+</ul>
+
+<style lang="scss">
+  @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
+
+  .grid {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border: 1px solid $gray;
+    border-radius: 6px;
+    background: white;
+    transition: border-color 0.2s;
+
+    &:has(.name-link:hover),
+    &:focus-within {
+      border-color: $orange;
+    }
+  }
+
+  p {
+    padding: 0;
+  }
+
+  .meta {
+    color: $gray-text;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    line-height: 140%;
+    text-transform: uppercase;
+  }
+
+  .name {
+    font-family: $font-stack;
+    font-size: 26px;
+    line-height: 105%;
+  }
+
+  .name-link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .line {
+    flex-grow: 1;
+    font-size: 17px;
+    line-height: 150%;
+  }
+
+  .destination {
+    font-size: 14px;
+    font-weight: 500;
+
+    &::after {
+      content: " \2192";
+    }
+  }
+</style>
