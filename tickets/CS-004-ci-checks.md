@@ -1,7 +1,7 @@
 ---
 id: CS-004
 title: "CI: build, typecheck, lint and a Lighthouse budget"
-status: in-progress
+status: done
 phase: foundation
 priority: medium
 size: S
@@ -16,10 +16,12 @@ The scores this site is aiming for only hold if a pull request that drops them f
 ## Done when
 
 - [x] GitHub Actions workflow runs build, typecheck and lint on pull requests
-- [ ] Lighthouse CI asserts the budget from CS-014 against the built site
+- [x] Lighthouse CI asserts the budget from CS-017 against the built site
 
 ## Notes
 
 `.github/workflows/ci.yml` runs on every pull request, whatever its base, and on pushes to `master`. After `bun install --frozen-lockfile` it runs `bun run format:check`, `bun run lint`, `bun run check` and `bun run build`. Each check runs even when an earlier one fails.
 
 Prettier with `prettier-plugin-astro` formats, because of the candidates it alone formats the `<style lang="scss">` blocks inside `.astro` files. Biome lints (`--error-on-warnings`) with its full Astro support turned on. Biome's formatter skips those Sass blocks, and ESLint with `eslint-plugin-astro` would add about 110 packages for no extra coverage. Nothing lints the Sass yet; Stylelint would.
+
+2026-12-01: a second job, `lighthouse`, builds the site and runs Lighthouse CI (`@lhci/cli` 0.16.1 through `bunx`, so it adds nothing to the lockfile) on `dist/` with `lighthouserc.json`. It audits only `/index.html`, since the 404 page is `noindex` and would fail SEO. Three runs each for mobile and the desktop preset; the median must score 100 in all four categories, keep CLS at or under 0.01 and list no render-blocking requests. Reports stay on the filesystem and are kept as a 14 day workflow artifact. Run it locally with `bun run lighthouse:mobile` and `bun run lighthouse:desktop` after a build.
