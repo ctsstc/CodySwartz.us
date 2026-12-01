@@ -17,3 +17,11 @@ Issues 12, 13 and 14 on this repo date from 2021 and are covered by CS-010, CS-0
 ## Done when
 
 - [ ] Each issue closed with a pointer to its ticket, or kept if Cody prefers GitHub issues as the tracker
+
+## Notes
+
+2026-12-01: three issues are open, all from 2021. Every one maps to a backlog ticket, and no open issue lacks one.
+
+- Issue 12, "Update info": asks for a new intro paragraph and updated links (its links box is already ticked). CS-010 fully covers it.
+- Issue 13, "Update Looks": asks for more contrast on the `h3` headings and links that stand out. CS-015 fully covers it and is done on the quality stack (headings are now `h2` with AA contrast), so the issue can close once that stack merges.
+- Issue 14, "Add My Journey to the site": asks for a journey timeline with dates or key moments as a sticky nav. CS-013 partly covers it: it has the timeline and sticky date markers, but not the issue's nav that highlights the current moment while scrolling, nor its question of whether the journey belongs on its own page.
