@@ -20,6 +20,8 @@ bun run dev
 | `bun run build` | Static build into `dist/` |
 | `bun run preview` | Serve the built `dist/` locally |
 | `bun run check` | Type-check `.astro` and TypeScript files |
+| `bun run lint` | Lint with Biome |
+| `bun run format` | Format with Prettier (`format:check` only reports) |
 
 Keep the `run` in `bun run build`. A bare `bun build` is Bun's own bundler, not the Astro build.
 
