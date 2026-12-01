@@ -5,6 +5,8 @@
   "assets": {
     "directory": "./dist"
   },
+  // Production has no public URL until the custom domain is attached at cutover.
+  "workers_dev": false,
   "preview_urls": true,
   "previews": {}
 }
