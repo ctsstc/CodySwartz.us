@@ -1,0 +1,15 @@
+---
+import { CONTACT } from "../data/run";
+---
+
+<p class="lede">Come in out of the cold. These are the best ways to reach me.</p>
+
+<ul class="signposts">
+  {
+    CONTACT.map(({ title, url }) => (
+      <li>
+        <a class="signpost" href={url}>{title}</a>
+      </li>
+    ))
+  }
+</ul>
