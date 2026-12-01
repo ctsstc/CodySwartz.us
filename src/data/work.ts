@@ -14,9 +14,9 @@ export const ROLES: WorkEntry[] = [
   {
     outcome:
       "Took greenfield products from zero to MVP, including banking and financial projection platforms on one codebase for Android, iOS and web.",
-    name: "UpTech Works",
+    name: "Uptech Studio",
     role: "Senior Software Developer",
-    years: "2021 to 2024",
+    years: "Since 2021",
     detail:
       "KYC and ID verification, reconciliation jobs that sync several APIs, admin interfaces, CI/CD for mobile and web.",
     stack: ["Next.js", "Nest.js", "Flutter", "TypeScript", "React", "Prisma"],

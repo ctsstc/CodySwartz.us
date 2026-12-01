@@ -2,9 +2,9 @@ export type JourneyRow = { years: string; role: string; place: string };
 
 export const JOURNEY: JourneyRow[] = [
   {
-    years: "2021 to 2024",
+    years: "Since 2021",
     role: "Senior Software Developer",
-    place: "UpTech Works",
+    place: "Uptech Studio",
   },
   { years: "2019 to 2020", role: "Software Engineer", place: "G5" },
   {
