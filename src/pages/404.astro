@@ -1,0 +1,97 @@
+---
+import "../styles/globals.scss";
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/images/favicon.png" />
+    <link
+      rel="preload"
+      href="/fonts/FoundersGrotesk-Bold.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <title>Page not found | Cody Swartz</title>
+  </head>
+  <body>
+    <main class="container">
+      <div class="intro">
+        <h1 class="title">
+          Whoops,
+          <br /> you're <em>off the trail</em>
+        </h1>
+        <p>This page doesn't exist, or it moved when the site did.</p>
+        <p>
+          <a class="home" href="/">
+            Head back to the homepage
+          </a>
+        </p>
+      </div>
+      <img
+        class="snowboarder"
+        alt=""
+        src="/images/snowboarder.svg"
+        width="472"
+        height="566"
+      />
+    </main>
+  </body>
+</html>
+
+<style lang="scss">
+  @use "../styles/breakpoints" as *;
+  @use "../styles/colors" as *;
+  @use "../styles/fonts" as *;
+
+  .container {
+    padding: 40px 80px;
+    display: flex;
+    gap: 40px;
+    align-items: center;
+    justify-content: space-between;
+
+    @media screen and (max-width: $breakpoint-mobile) {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      padding: 20px;
+      gap: 20px;
+    }
+  }
+
+  .title {
+    font-size: 60px;
+    margin-bottom: 25px;
+    font-family: $font-stack;
+
+    em {
+      color: $orange;
+      font-style: normal;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile) {
+      font-size: 40px;
+    }
+  }
+
+  .intro p {
+    line-height: 150%;
+    max-width: 400px;
+  }
+
+  .home {
+    text-decoration: underline;
+  }
+
+  .snowboarder {
+    width: 200px;
+    max-width: 100%;
+    height: auto;
+  }
+</style>
