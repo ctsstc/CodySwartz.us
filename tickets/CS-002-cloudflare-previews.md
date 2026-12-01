@@ -1,12 +1,12 @@
 ---
 id: CS-002
 title: "Cloudflare Worker with per-branch previews"
-status: todo
+status: in-progress
 phase: foundation
 priority: high
 size: S
 depends_on: [CS-001]
-needs_cody: "Go-ahead to create the Worker in the personal Cloudflare account"
+needs_cody: "The Worker is created on the Cloudflare side as part of the server work, not from this repo"
 created: 2026-11-30
 ---
 
@@ -16,7 +16,8 @@ Changes should be visible on a real URL while they are being made. Nothing exist
 
 ## Done when
 
-- [ ] One Worker with static assets serves the build output
+- [x] Worker configuration for static assets in `wrangler.jsonc`, validated with `wrangler deploy --dry-run`
+- [ ] The Worker exists in the Cloudflare account
 - [ ] `wrangler preview` gives each branch a stable preview URL
 - [ ] Production traffic and DNS are untouched by this ticket
 

@@ -21,6 +21,26 @@ pnpm dev
 | `pnpm preview` | Serve the built `dist/` locally |
 | `pnpm check` | Type-check `.astro` and TypeScript files |
 
+## Deploys and previews
+
+The site is a Cloudflare Worker that serves `dist/` as static assets. [wrangler.jsonc](wrangler.jsonc) holds the whole configuration, and there is no Worker script.
+
+With the repo connected under Workers Builds, Cloudflare does the rest:
+
+| Push to | Runs | Result |
+| --- | --- | --- |
+| `master` | `pnpm build`, then `npx wrangler deploy` | Production deploy |
+| Any other branch | `pnpm build`, then `npx wrangler preview` | A preview URL for that branch, posted on its pull request |
+
+To put up a preview by hand from a signed-in machine:
+
+```bash
+pnpm build && pnpm wrangler preview
+```
+
+> [!NOTE]
+> Preview URLs on `workers.dev` are public but unlisted, and Cloudflare marks them `noindex`.
+
 ## Layout
 
 | Path | Holds |
