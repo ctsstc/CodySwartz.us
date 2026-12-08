@@ -42,6 +42,17 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
               )}
             </p>
             <p class="detail">{stop.detail}</p>
+            {stop.roles && (
+              <ul class="roles">
+                {stop.roles.map((role) => (
+                  <li>
+                    <strong>{role.title}</strong>,{" "}
+                    <span class="role-years">{role.years}</span>
+                    <span class="role-detail">{role.detail}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
             {stop.link && <a href={stop.link.url}>{stop.link.title}</a>}
           </div>
         </li>
@@ -59,6 +70,8 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
   $marker-size: 56px;
   $lane: 64px;
   $lane-wide: 140px;
+  $role-marker: 8px;
+  $role-indent: 18px;
 
   .lede {
     max-width: 560px;
@@ -202,6 +215,50 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
     padding: 6px 0 0;
     font-size: 16px;
     line-height: 1.5;
+  }
+
+  .roles {
+    list-style: none;
+    padding-top: 4px;
+
+    li {
+      position: relative;
+      padding: 8px 0 0 $role-indent;
+      font-size: 16px;
+      line-height: 1.5;
+
+      &::before {
+        content: "";
+        position: absolute;
+        top: 16px;
+        left: 0;
+        width: $role-marker;
+        height: $role-marker;
+        border-radius: 50%;
+        background: $orange;
+      }
+    }
+  }
+
+  .stop:nth-child(even) .roles li {
+    @media screen and (min-width: $breakpoint-trail-center) {
+      padding: 8px $role-indent 0 0;
+
+      &::before {
+        left: auto;
+        right: 0;
+      }
+    }
+  }
+
+  .role-years {
+    color: $muted;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .role-detail {
+    display: block;
   }
 
   .card a {

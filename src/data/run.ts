@@ -100,12 +100,19 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export type Role = {
+  title: string;
+  years: string;
+  detail: string;
+};
+
 export type Stop = {
   year: string;
   title: string;
   org: string;
   years: string;
   detail: string;
+  roles?: Role[];
   turningPoint?: string;
   link?: Link;
 };
@@ -156,8 +163,33 @@ export const JOURNEY: Stop[] = [
     title: "Web Content Specialist to Software Engineer",
     org: "G5",
     years: "2015 to 2020",
-    detail:
-      "Four roles in five years: CMS builds, test automation, analytics tracking and an in-house tag manager.",
+    detail: "Four roles in five years, each one closer to the code.",
+    roles: [
+      {
+        title: "Web Content Specialist",
+        years: "2015 to 2016",
+        detail:
+          "Delivered hundreds of client sites, and built bookmarklets and a Chrome extension that sped up the team.",
+      },
+      {
+        title: "Software Test Engineer",
+        years: "2016 to 2018",
+        detail:
+          "Helped build a regression testing platform with visual regression, and mentored testers into writing automation.",
+      },
+      {
+        title: "Associate Software Engineer",
+        years: "2018 to 2019",
+        detail:
+          "Piloted a new analytics tracking product and an in-house replacement for Google Tag Manager.",
+      },
+      {
+        title: "Software Engineer",
+        years: "2019 to 2020",
+        detail:
+          "Automated advertising and analytics platforms, with dashboards and data warehouse pipelines.",
+      },
+    ],
     turningPoint: "From content to code",
   },
   {
