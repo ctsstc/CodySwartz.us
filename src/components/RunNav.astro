@@ -24,12 +24,13 @@ import { SECTIONS, timelineName } from "../data/sections";
 <style lang="scss">
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
+  @use "../styles/layers" as *;
   @use "../styles/fonts" as *;
 
   .run-nav {
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: $layer-nav;
     display: flex;
     align-items: center;
     justify-content: space-between;

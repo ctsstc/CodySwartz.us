@@ -178,6 +178,7 @@ const currentYear = new Date().getFullYear();
 <style lang="scss">
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
+  @use "../styles/layers" as *;
   @use "../styles/fonts" as *;
 
   .hero {
@@ -191,6 +192,8 @@ const currentYear = new Date().getFullYear();
   }
 
   .container {
+    position: relative;
+    z-index: $layer-content;
     padding: 40px 80px;
     display: flex;
     gap: 0 40px;
@@ -271,12 +274,14 @@ const currentYear = new Date().getFullYear();
 
   .inner {
     position: relative;
-    z-index: 1;
+    z-index: $layer-content;
     max-width: 1120px;
     margin: 0 auto;
   }
 
   .section-head {
+    position: relative;
+    z-index: $layer-content;
     margin-bottom: 24px;
 
     h2 {
@@ -310,6 +315,10 @@ const currentYear = new Date().getFullYear();
   .journey {
     padding-bottom: calc(clamp(64px, 12vw, 160px) + 48px);
     background: $snow;
+
+    .inner {
+      z-index: $layer-rider;
+    }
   }
 
   .community {
@@ -319,6 +328,11 @@ const currentYear = new Date().getFullYear();
   .contact {
     padding-bottom: 0;
     background: linear-gradient($snow, $snow-deep 40%, $ice);
+
+    // No layer of its own: the lodge sits under the rider, the text above it.
+    .inner {
+      z-index: auto;
+    }
 
     &::after {
       content: "";
