@@ -227,7 +227,7 @@ export type Group = {
   role: string;
   years?: string;
   detail: string;
-  link?: Link;
+  links: Link[];
 };
 
 export const COMMUNITY: Group[] = [
@@ -237,10 +237,13 @@ export const COMMUNITY: Group[] = [
     years: "2025 onward",
     detail:
       "Monthly meetups, speakers, streams and hack nights for Central Oregon. Gave a 2025 talk on automating grocery coupons.",
-    link: {
-      title: "Talk repo",
-      url: "https://github.com/ctsstc/2025-dtg-safeway-clicker-presentation",
-    },
+    links: [
+      { title: "Website", url: "https://www.deschutestechguild.com/" },
+      {
+        title: "Talk repo",
+        url: "https://github.com/ctsstc/2025-dtg-safeway-clicker-presentation",
+      },
+    ],
   },
   {
     name: "BendJS",
@@ -248,20 +251,23 @@ export const COMMUNITY: Group[] = [
     years: "2017 to 2025",
     detail:
       "Ran the monthly Bend JavaScript meetup until it merged into the Deschutes Tech Guild.",
-    link: { title: "BendJS on GitHub", url: "https://github.com/BendJS" },
+    links: [{ title: "GitHub", url: "https://github.com/BendJS" }],
   },
   {
     name: "Kumoricon",
     role: "Website and IT crew",
     detail: "Website and IT work for the anime convention.",
-    link: { title: "Kumoricon Website & IT Crew", url: "https://www.kumoricon.org/" },
+    links: [
+      { title: "Website", url: "https://www.kumoricon.org/" },
+      { title: "GitHub", url: "https://github.com/kumoricon" },
+    ],
   },
   {
     name: "OSU Cascades Tech Club",
     role: "hackbot maintainer",
     years: "2017 to 2020",
     detail: "221 commits and 30 merged pull requests on the club's Discord bot.",
-    link: { title: "hackbot", url: "https://github.com/osu-cascades/hackbot" },
+    links: [{ title: "hackbot", url: "https://github.com/osu-cascades/hackbot" }],
   },
 ];
 

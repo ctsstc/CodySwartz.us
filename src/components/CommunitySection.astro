@@ -17,7 +17,14 @@ import { COMMUNITY, UPSTREAM } from "../data/run";
           {group.years && <span>, {group.years}</span>}
         </p>
         <p class="detail">{group.detail}</p>
-        {group.link && <a href={group.link.url}>{group.link.title}</a>}
+        <p class="links">
+          {group.links.map(({ title, url }) => (
+            <a href={url}>
+              {title}
+              <span class="visually-hidden"> for {group.name}</span>
+            </a>
+          ))}
+        </p>
       </li>
     ))
   }
@@ -113,14 +120,19 @@ import { COMMUNITY, UPSTREAM } from "../data/run";
     }
 
     a {
-      display: inline-block;
-      margin-top: 8px;
       font-size: 16px;
       text-decoration: underline;
       text-decoration-color: $orange;
       text-decoration-thickness: 3px;
       text-underline-offset: 4px;
     }
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding: 8px 0 0;
   }
 
   .role {
