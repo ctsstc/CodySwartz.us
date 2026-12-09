@@ -271,44 +271,104 @@ export const COMMUNITY: Group[] = [
   },
 ];
 
-export type Upstream = { project: string; what: string; year: string; url: string };
+export type Upstream = {
+  project: string;
+  what: string;
+  years: string;
+  merged: number;
+  url: string;
+};
+
+const GITHUB_LOGIN = "ctsstc";
+
+// Every pull request of mine on one repository, whatever its state.
+const pullsOn = (repository: string) =>
+  `https://github.com/${repository}/pulls?q=is%3Apr+author%3A${GITHUB_LOGIN}`;
 
 export const UPSTREAM: Upstream[] = [
   {
-    project: "RustDesk",
-    what: "Address book toolbar button that opens the web console",
-    year: "2026",
-    url: "https://github.com/rustdesk/rustdesk/pull/16680",
+    project: "RustDesk API server",
+    what: "Settings that survive upgrades, safer config defaults and a logout that ends the session",
+    years: "2026",
+    merged: 4,
+    url: pullsOn("alonginwind/rustdesk-api"),
   },
   {
-    project: "Payload CMS",
-    what: "MCP plugin fix for TypeScript 6",
-    year: "2026",
-    url: "https://github.com/payloadcms/payload/pull/17109",
+    project: "RustDesk API web console",
+    what: "A setting to hide the tab bar, a language fallback and a server-side logout",
+    years: "2026",
+    merged: 3,
+    url: pullsOn("alonginwind/rustdesk-api-web"),
+  },
+  {
+    project: "RustDesk",
+    what: "Address book toolbar button that opens the web console",
+    years: "2026",
+    merged: 1,
+    url: "https://github.com/rustdesk/rustdesk/pull/16680",
   },
   {
     project: "The Marvellous Suspender",
     what: "Tab previews without reloading the tab, starting from my own bug report",
-    year: "2026",
-    url: "https://github.com/gioxx/MarvellousSuspender/pull/516",
+    years: "2026",
+    merged: 6,
+    url: pullsOn("gioxx/MarvellousSuspender"),
   },
   {
-    project: "Kilo Code",
-    what: "Fireworks provider models",
-    year: "2025",
-    url: "https://github.com/Kilo-Org/kilocode/pull/3653",
+    project: "Payload CMS",
+    what: "MCP plugin fix for TypeScript 6",
+    years: "2026",
+    merged: 1,
+    url: "https://github.com/payloadcms/payload/pull/17109",
+  },
+  {
+    project: "Unsloth",
+    what: "Four fixes for Unsloth Studio. The maintainers re-landed two of them in their own pull requests",
+    years: "2026",
+    merged: 0,
+    url: pullsOn("unslothai/unsloth"),
   },
   {
     project: "peon-ping",
-    what: "Notification overlay position and click to focus",
-    year: "2026",
-    url: "https://github.com/PeonPing/peon-ping/pull/413",
+    what: "Notification overlay position, click to focus and alerts on every screen",
+    years: "2026",
+    merged: 4,
+    url: pullsOn("PeonPing/peon-ping"),
+  },
+  {
+    project: "Kilo Code",
+    what: "Fireworks provider models and a docs link fix",
+    years: "2025 to 2026",
+    merged: 3,
+    url: pullsOn("Kilo-Org/kilocode"),
+  },
+  {
+    project: "iuioiua/redis",
+    what: "Task queue error handling and a typed array fix",
+    years: "2025",
+    merged: 2,
+    url: pullsOn("iuioiua/redis"),
   },
   {
     project: "SolidStart",
     what: "Setup notes for first time contributors",
-    year: "2024",
+    years: "2024",
+    merged: 1,
     url: "https://github.com/solidjs/solid-start/pull/1430",
+  },
+  {
+    project: "CascadiaJS 2022",
+    what: "Conference site fixes for connection links and copy to clipboard",
+    years: "2022",
+    merged: 2,
+    url: pullsOn("cascadiajs/cascadiajs-2022"),
+  },
+  {
+    project: "rapid.js",
+    what: "The version 2 refactor",
+    years: "2018",
+    merged: 1,
+    url: "https://github.com/rapidjs/rapid.js/pull/42",
   },
 ];
 
