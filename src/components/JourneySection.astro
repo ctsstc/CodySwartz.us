@@ -95,6 +95,8 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
 
   .stop {
     position: relative;
+    // The global li opacity would stack each stop as one block, under the rider.
+    opacity: 1;
     display: grid;
     grid-template-columns: $lane 1fr;
     gap: 0 12px;
