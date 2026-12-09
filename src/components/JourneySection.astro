@@ -64,6 +64,7 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
 <style lang="scss">
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
+  @use "../styles/layers" as *;
   @use "../styles/fonts" as *;
 
   $breakpoint-trail-center: 800px;
@@ -74,6 +75,8 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
   $role-indent: 18px;
 
   .lede {
+    position: relative;
+    z-index: $layer-content;
     max-width: 560px;
     padding-bottom: 32px;
     font-size: 18px;

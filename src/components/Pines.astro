@@ -27,10 +27,11 @@ const heights = Array.from(
 <style lang="scss">
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
+  @use "../styles/layers" as *;
 
   .pines {
     position: absolute;
-    z-index: 1;
+    z-index: $layer-scenery;
     bottom: 0;
     display: none;
     align-items: flex-end;
