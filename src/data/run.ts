@@ -19,6 +19,15 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    name: "The YardStand",
+    kind: "web",
+    year: "2026",
+    outcome:
+      "A neighborhood marketplace for homemade goods. Find bread, backyard eggs, honey and produce at the stands near you, and check in so others know what is out. An early version is live.",
+    stack: ["SvelteKit", "Supabase", "Tailwind", "Cloudflare Pages"],
+    links: [{ title: "Live site", url: "https://theyardstand.com" }],
+  },
+  {
     name: "Cube Rule Oracle",
     kind: "web",
     year: "2026",
