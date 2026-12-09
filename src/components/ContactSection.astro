@@ -1,6 +1,26 @@
 ---
 import { RIDER_HOOK } from "../data/rider-hooks";
 import { CONTACT } from "../data/run";
+
+const FLAME_LAYERS = ["flame-outer", "flame-middle", "flame-core"];
+// One row per frame, drawn from the middle of the fire's base: outer, middle, core.
+const FLAME_FRAMES = [
+  [
+    "M-8 0 -9 -6 -6 -4 -5 -12 -2 -8 0 -19 3 -10 5 -13 6 -5 9 -8 8 0z",
+    "M-5 0 -6 -4 -3 -3 -2 -9 0 -6 1 -13 3 -6 5 -7 5 0z",
+    "M-3 0 -3 -3 -1 -2 0 -7 2 -3 3 -4 3 0z",
+  ],
+  [
+    "M-8 0 -10 -8 -6 -5 -4 -16 -1 -9 1 -14 3 -8 6 -11 6 -4 9 -6 8 0z",
+    "M-5 0 -6 -5 -4 -3 -3 -11 0 -5 1 -9 3 -5 5 -6 5 0z",
+    "M-3 0 -3 -4 -1 -2 -1 -6 1 -3 2 -5 3 0z",
+  ],
+  [
+    "M-8 0 -9 -5 -6 -6 -5 -10 -2 -7 1 -17 3 -11 6 -15 6 -6 10 -9 8 0z",
+    "M-5 0 -6 -3 -3 -4 -2 -7 0 -5 2 -12 3 -7 5 -9 5 0z",
+    "M-3 0 -3 -2 -1 -3 0 -5 1 -3 2 -7 3 0z",
+  ],
+];
 ---
 
 <p class="lede">Come in out of the cold. These are the best ways to reach me.</p>
@@ -55,6 +75,19 @@ import { CONTACT } from "../data/run";
     <path
       d="M0 206C60 192 120 200 180 198s120-8 180 6v16H0z"
       fill="white"></path>
+    <g transform="translate(265 200) scale(1.25)">
+      {
+        FLAME_FRAMES.map((frame) => (
+          <g class="flame">
+            {frame.map((shape, layer) => (
+              <path class={FLAME_LAYERS[layer]} d={shape} />
+            ))}
+          </g>
+        ))
+      }
+      <path class="log-back" d="M-11 -3 9 1 8 4 -12 0z"></path>
+      <path class="log-front" d="M11 -3 -9 1 -8 4 12 0z"></path>
+    </g>
     {/* Where the rider swings round below the outer pine on its way in. */}
     <rect
       data-rider={RIDER_HOOK.turn}
@@ -89,6 +122,7 @@ import { CONTACT } from "../data/run";
 </div>
 
 <style lang="scss">
+  @use "sass:math";
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
   @use "../styles/layers" as *;
@@ -183,6 +217,62 @@ import { CONTACT } from "../data/run";
   @keyframes drift {
     to {
       transform: translate(6px, -4px);
+    }
+  }
+
+  // Must match the number of flame frames in the markup.
+  $flame-frames: 3;
+  $flame-frame-time: 180ms;
+
+  .flame-outer {
+    fill: $ember;
+  }
+
+  .flame-middle {
+    fill: $orange;
+  }
+
+  .flame-core {
+    fill: $glow;
+  }
+
+  .log-back {
+    fill: $wood-dark;
+  }
+
+  .log-front {
+    fill: $wood;
+  }
+
+  .flame {
+    opacity: 0;
+
+    &:first-child {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .flame {
+      animation: flicker ($flame-frames * $flame-frame-time) step-end infinite;
+    }
+
+    @for $frame from 2 through $flame-frames {
+      .flame:nth-child(#{$frame}) {
+        animation-delay: ($frame - 1) * $flame-frame-time;
+      }
+    }
+  }
+
+  // Each frame shows for its share of the loop, plus a sliver so no gap flashes between two.
+  @keyframes flicker {
+    from {
+      opacity: 1;
+    }
+
+    #{math.div(100%, $flame-frames) + 1%},
+    to {
+      opacity: 0;
     }
   }
 
