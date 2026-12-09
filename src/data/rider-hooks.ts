@@ -10,6 +10,7 @@ export const RIDER_HOOK = {
   segment: "segment",
   community: "community",
   lodge: "lodge",
+  turn: "turn",
   stop: "stop",
 } as const;
 
