@@ -1,5 +1,8 @@
 ---
 import { COMMUNITY, UPSTREAM } from "../data/run";
+
+const mergedUpstream = UPSTREAM.reduce((sum, fix) => sum + fix.merged, 0);
+const projectsMergedInto = UPSTREAM.filter((fix) => fix.merged > 0).length;
 ---
 
 <p class="lede">
@@ -35,12 +38,19 @@ import { COMMUNITY, UPSTREAM } from "../data/run";
   {
     UPSTREAM.map((fix) => (
       <li>
-        <a href={fix.url}>{fix.project}</a>
+        <span class="project">
+          <a href={fix.url}>{fix.project}</a>
+          {fix.merged > 1 && <span class="merged">{fix.merged} merged</span>}
+        </span>
         <span class="what">{fix.what}</span>
-        <span class="year">{fix.year}</span>
+        <span class="years">{fix.years}</span>
       </li>
     ))
   }
+  <li class="tally">
+    {mergedUpstream} pull requests merged across {projectsMergedInto} of these
+    projects.
+  </li>
 </ul>
 
 <style lang="scss">
@@ -185,6 +195,31 @@ import { COMMUNITY, UPSTREAM } from "../data/run";
       @media screen and (min-width: $breakpoint-mobile-small) {
         grid-template-columns: 220px 1fr auto;
       }
+
+      @media screen and (min-width: $breakpoint-mobile) {
+        grid-template-columns: 300px 1fr auto;
+      }
+    }
+
+    .project {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+    }
+
+    .merged {
+      padding: 1px 8px;
+      border: 1px solid rgb(255 255 255 / 0.45);
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .tally {
+      display: block;
+      color: $glow;
+      font-family: $font-stack;
     }
 
     a {
@@ -204,7 +239,7 @@ import { COMMUNITY, UPSTREAM } from "../data/run";
       }
     }
 
-    .year {
+    .years {
       grid-column: 2;
       grid-row: 1;
       font-family: $font-stack;
