@@ -6,6 +6,7 @@ import { CONTACT } from "../data/run";
 <p class="lede">Come in out of the cold. These are the best ways to reach me.</p>
 
 <div class="base-area">
+  <div class="snowfall" aria-hidden="true"></div>
   <ul class="signposts">
     {
       CONTACT.map(({ title, url }) => (
@@ -115,29 +116,51 @@ import { CONTACT } from "../data/run";
       align-items: flex-end;
       justify-content: space-between;
     }
+  }
 
-    &::before {
+  // Each layer falls a whole number of its own tiles, so the loop has no seam.
+  $flake-tile: 70px;
+  $flake-fall: 4 * $flake-tile;
+  $fleck-tile: 43px;
+  $fleck-fall: 4 * $fleck-tile;
+
+  .snowfall {
+    position: absolute;
+    z-index: -1;
+    inset: -40px -40px 0;
+    overflow: hidden;
+    pointer-events: none;
+    opacity: 0.9;
+
+    &::before,
+    &::after {
       content: "";
       position: absolute;
-      z-index: -1;
-      inset: -40px -40px 0;
-      pointer-events: none;
-      background-image:
-        radial-gradient(circle, white 1.5px, transparent 2px),
-        radial-gradient(circle, white 1px, transparent 1.5px);
-      background-size:
-        70px 70px,
-        43px 43px;
-      background-position:
-        0 0,
-        20px 30px;
-      opacity: 0.9;
+      inset: 0;
+    }
+
+    &::before {
+      top: -$flake-fall;
+      background-image: radial-gradient(circle, white 1.5px, transparent 2px);
+      background-size: $flake-tile $flake-tile;
+    }
+
+    &::after {
+      top: -$fleck-fall;
+      background-image: radial-gradient(circle, white 1px, transparent 1.5px);
+      background-size: $fleck-tile $fleck-tile;
+      background-position: 20px 30px;
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .base-area::before {
-      animation: snowfall 12s linear infinite;
+    // Moved by transform, which the compositor does without repainting the snow.
+    .snowfall::before {
+      animation: flakes-fall 12s linear infinite;
+    }
+
+    .snowfall::after {
+      animation: flecks-fall 12s linear infinite;
     }
 
     .smoke {
@@ -145,11 +168,15 @@ import { CONTACT } from "../data/run";
     }
   }
 
-  @keyframes snowfall {
+  @keyframes flakes-fall {
     to {
-      background-position:
-        0 280px,
-        20px 202px;
+      transform: translateY($flake-fall);
+    }
+  }
+
+  @keyframes flecks-fall {
+    to {
+      transform: translateY($fleck-fall);
     }
   }
 
