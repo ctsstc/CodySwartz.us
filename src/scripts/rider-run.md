@@ -1,0 +1,41 @@
+# The rider's run
+
+`rider-run.ts` turns the hero's snowboarder into one rider that travels the whole page as it scrolls. It shrinks off the hero, rides down the left edge past Work, cuts across to the Journey trail and follows its curves, swings out past Community and pulls up beside the lodge door.
+
+## It is an enhancement
+
+Without the script, or when the visitor prefers reduced motion, nothing changes: the hero keeps its avatar and the Journey keeps its own small rider, which sticks to the middle of the screen while the trail scrolls by.
+
+When the run starts, the script sets `data-rider-run` on `<html>`. Two style rules key off that attribute: the Journey rider becomes `position: fixed`, and the hero avatar goes to `opacity: 0` so it keeps its place in the layout and in the accessibility tree. The first frame puts the rider exactly over the avatar, at the avatar's size, so the swap is invisible.
+
+## The route
+
+The route is a list of legs in document coordinates. Each leg covers a stretch of the page from top to bottom and answers one question: at this height, where is the rider and how wide is it?
+
+| Leg                    | From                                                  | To                               |
+| ---------------------- | ----------------------------------------------------- | -------------------------------- |
+| Drop in                | the avatar                                            | the left lane                    |
+| Work lane              | under the hero                                        | the last Work card               |
+| Cut to the trail       | the lane                                              | the first year marker            |
+| Trail                  | one leg per trail segment, on the segment's own curve |                                  |
+| Cut to the valley lane | the end of the trail                                  | the lane on the lodge's side     |
+| Valley lane            | the top of Community                                  | the top of the lodge             |
+| Approach               | the lane                                              | the nearest stop beside the door |
+
+Everything is measured from the page, so the route follows the layout at any width. Where the gutter is wide the rider carves S-turns in it. Where there is no gutter it hugs the screen edge and tucks behind the cards.
+
+Scrolling only decides how far down the route the rider is. It sits at mid-screen for most of the page, and eases from the avatar's spot at the top and to the lodge at the bottom.
+
+## What the script reads from the page
+
+Elements are found by `data-rider` attributes. The names live in `src/data/rider-hooks.ts`, which the components and the script both import. The trail's curve comes from `src/data/trail.ts`, the same data the trail sprite is drawn from. The two stops beside the lodge door are invisible marks inside the lodge drawing.
+
+## Layers
+
+The rider lives inside the Journey trail map, so it rides over the trail line and behind the year markers. `src/styles/_layers.scss` names the page's layers: text and cards sit above the rider's layer and the lodge sits below it, so the rider passes behind text and stops in front of the lodge.
+
+## Checks worth repeating after a change
+
+- At the top of the page the rider must match the still avatar pixel for pixel.
+- Scrolling the whole page must cause no layout shift. The rider moves by `transform` only.
+- Resizing mid-run must give the same position as a fresh load at that size.

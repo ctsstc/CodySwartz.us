@@ -1,4 +1,5 @@
 ---
+import { RIDER_HOOK } from "../data/rider-hooks";
 import { CONTACT } from "../data/run";
 ---
 
@@ -19,6 +20,7 @@ import { CONTACT } from "../data/run";
 
   <svg
     class="lodge"
+    data-rider={RIDER_HOOK.lodge}
     viewBox="0 0 360 220"
     width="360"
     height="220"
@@ -52,6 +54,21 @@ import { CONTACT } from "../data/run";
     <path
       d="M0 206C60 192 120 200 180 198s120-8 180 6v16H0z"
       fill="white"></path>
+    {/* Where the rider can pull up on the snow, either side of the door. */}
+    <rect
+      data-rider={RIDER_HOOK.stop}
+      x="124"
+      y="198"
+      width="1"
+      height="1"
+      fill="none"></rect>
+    <rect
+      data-rider={RIDER_HOOK.stop}
+      x="236"
+      y="196"
+      width="1"
+      height="1"
+      fill="none"></rect>
   </svg>
 </div>
 
