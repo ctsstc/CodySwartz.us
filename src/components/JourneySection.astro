@@ -1,4 +1,5 @@
 ---
+import { RIDER_HOOK } from "../data/rider-hooks";
 import { JOURNEY } from "../data/run";
 
 const RIDER_WIDTH = 44;
@@ -7,10 +8,11 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
 
 <p class="lede">The run so far, from the top of the hill to today.</p>
 
-<div class="trail-map">
+<div class="trail-map" data-rider={RIDER_HOOK.trail}>
   <div class="rider-track" aria-hidden="true">
     <img
       class="rider"
+      data-rider={RIDER_HOOK.sprite}
       src="/images/snowboarder.svg"
       alt=""
       width={RIDER_WIDTH}
@@ -23,7 +25,11 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
     {
       JOURNEY.map((stop) => (
         <li class="stop">
-          <svg class="segment" aria-hidden="true">
+          <svg
+            class="segment"
+            data-rider={RIDER_HOOK.segment}
+            aria-hidden="true"
+          >
             <use href="#trail-segment" />
           </svg>
           <span class="marker">{stop.year}</span>
@@ -305,6 +311,14 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
         animation-timeline: --trail;
       }
     }
+  }
+
+  :global([data-rider-run]) .rider {
+    position: fixed;
+    top: 0;
+    left: 0;
+    max-width: none;
+    animation: none;
   }
 
   @keyframes carve {

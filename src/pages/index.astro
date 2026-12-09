@@ -8,6 +8,7 @@ import Ridge from "../components/Ridge.astro";
 import Sprites from "../components/Sprites.astro";
 import WorkSection from "../components/WorkSection.astro";
 import RunNav from "../components/RunNav.astro";
+import { RIDER_HOOK } from "../data/rider-hooks";
 import { TIMELINE_SCOPE_STYLE, viewTimelineStyle } from "../data/sections";
 import "../styles/globals.scss";
 
@@ -23,7 +24,7 @@ const currentYear = new Date().getFullYear();
   </head>
   <body style={TIMELINE_SCOPE_STYLE}>
     <Sprites />
-    <header class="hero" id="top">
+    <header class="hero" id="top" data-rider={RIDER_HOOK.hero}>
       <div>
         <div class="container">
           <div class="intro">
@@ -39,6 +40,7 @@ const currentYear = new Date().getFullYear();
             </p>
             <img
               class="snowboarder"
+              data-rider={RIDER_HOOK.avatar}
               alt="snowboarder avatar giving a thumbs up"
               src="/images/snowboarder.svg"
               width="200"
@@ -46,7 +48,7 @@ const currentYear = new Date().getFullYear();
             />
           </div>
 
-          <aside class="links">
+          <aside class="links" data-rider={RIDER_HOOK.heroLinks}>
             <LinkSection
               header="What I'm Working On"
               links={[
@@ -108,7 +110,7 @@ const currentYear = new Date().getFullYear();
         aria-labelledby="work-title"
         style={viewTimelineStyle("work")}
       >
-        <div class="inner">
+        <div class="inner" data-rider={RIDER_HOOK.work}>
           <header class="section-head">
             <p class="kicker">Upper mountain</p>
             <h2 id="work-title">Work</h2>
@@ -144,7 +146,7 @@ const currentYear = new Date().getFullYear();
         aria-labelledby="community-title"
         style={viewTimelineStyle("community")}
       >
-        <div class="inner">
+        <div class="inner" data-rider={RIDER_HOOK.community}>
           <header class="section-head">
             <p class="kicker">The lodge</p>
             <h2 id="community-title">Community</h2>
@@ -172,6 +174,12 @@ const currentYear = new Date().getFullYear();
     <footer class="footer">
       <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
     </footer>
+
+    <script>
+      import { startRiderRun } from "../scripts/rider-run";
+
+      startRiderRun();
+    </script>
   </body>
 </html>
 
@@ -230,6 +238,10 @@ const currentYear = new Date().getFullYear();
     width: 200px;
     max-width: 100%;
     height: auto;
+  }
+
+  :global([data-rider-run]) .snowboarder {
+    opacity: 0;
   }
 
   .intro {
