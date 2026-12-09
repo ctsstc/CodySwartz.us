@@ -6,6 +6,7 @@ import {
 } from "../data/rider-hooks";
 import { TRAIL_SEGMENT } from "../data/trail";
 
+type Point = { x: number; y: number };
 type Spot = { x: number; width: number };
 type Leg = { from: number; to: number; spotAt: (y: number) => Spot };
 type Box = {
@@ -27,7 +28,14 @@ type Parts = {
   community: Element;
   lodge: Element;
   segments: Element[];
+  turns: Element[];
   stops: Element[];
+};
+type Finish = {
+  fromScroll: number;
+  start: Point;
+  width: number;
+  pointAt: (share: number) => Point;
 };
 type Run = {
   legs: Leg[];
@@ -36,6 +44,7 @@ type Run = {
   maxScroll: number;
   aspect: number;
   riderY: (scroll: number) => number;
+  finish: Finish;
 };
 
 const RUN_ATTRIBUTE = "data-rider-run";
@@ -57,6 +66,14 @@ const LEAN_SPAN = 30;
 const LEAN_PER_SLOPE = 14;
 const LEAN_MAX = 12;
 const CURVE_SAMPLES = 32;
+const FINISH_MS = 900;
+const FINISH_UNDO_MS = 350;
+const FINISH_REACH = 0.2;
+const FINISH_DROP = 0.38;
+const FINISH_MARGIN = 4;
+const FINISH_HEADING_STEP = 0.02;
+// Control point share that makes a cubic curve close to a quarter of an ellipse.
+const QUARTER_TURN = 0.55;
 
 const clamp = (value: number, min: number, max: number) =>
   Math.min(Math.max(value, min), max);
@@ -154,6 +171,58 @@ const followSegment = (segment: Element, width: number): Leg => {
   };
 };
 
+// Down and round the turn, then in and up to the stop: two quarter turns, a J.
+const finishCurves = (start: Point, turn: Point, end: Point): Point[][] => [
+  [
+    start,
+    { x: start.x, y: mix(start.y, turn.y, QUARTER_TURN) },
+    { x: mix(turn.x, start.x, QUARTER_TURN), y: turn.y },
+    turn,
+  ],
+  [
+    turn,
+    { x: mix(turn.x, end.x, QUARTER_TURN), y: turn.y },
+    { x: end.x, y: mix(end.y, turn.y, QUARTER_TURN) },
+    end,
+  ],
+];
+
+// A point at a share of the curves' length, so the rider holds one pace through both.
+const pacedAlong = (curves: Point[][]) => {
+  const points = curves.flatMap((curve) =>
+    Array.from({ length: CURVE_SAMPLES + 1 }, (_, index) => ({
+      x: bezier(
+        curve.map((point) => point.x),
+        index / CURVE_SAMPLES,
+      ),
+      y: bezier(
+        curve.map((point) => point.y),
+        index / CURVE_SAMPLES,
+      ),
+    })),
+  );
+  const travelled = [0];
+  for (const [index, point] of points.entries()) {
+    if (index === 0) continue;
+    const before = points[index - 1];
+    travelled.push(
+      travelled[index - 1] + Math.hypot(point.x - before.x, point.y - before.y),
+    );
+  }
+  const length = travelled[travelled.length - 1];
+
+  return (share: number): Point => {
+    const distance = clamp(share, 0, 1) * length;
+    const reached = travelled.findIndex((mark) => mark >= distance);
+    const next = reached < 0 ? travelled.length - 1 : Math.max(reached, 1);
+    const part = shareOf(distance, travelled[next - 1], travelled[next]);
+    return {
+      x: mix(points[next - 1].x, points[next].x, part),
+      y: mix(points[next - 1].y, points[next].y, part),
+    };
+  };
+};
+
 const spotOn = (legs: Leg[], y: number): Spot => {
   const leg = legs.findLast((candidate) => candidate.from <= y) ?? legs[0];
   return leg.spotAt(clamp(y, leg.from, leg.to));
@@ -197,19 +266,31 @@ const buildRun = (parts: Parts): Run => {
     x: lodgeIsOnRight ? viewportWidth - leftLane : leftLane,
     width: laneWidth,
   };
-  const stop = parts.stops
-    .map(boxOf)
-    .reduce((nearest, candidate) =>
-      Math.abs(candidate.centerX - valleyLane.x) <
-      Math.abs(nearest.centerX - valleyLane.x)
-        ? candidate
-        : nearest,
-    );
+  const nearestToLane = (marks: Element[]) =>
+    marks
+      .map(boxOf)
+      .reduce((nearest, candidate) =>
+        Math.abs(candidate.centerX - valleyLane.x) <
+        Math.abs(nearest.centerX - valleyLane.x)
+          ? candidate
+          : nearest,
+      );
+  const stop = nearestToLane(parts.stops);
+  const turn = nearestToLane(parts.turns);
   const park: Spot = {
     x: stop.centerX,
     width: clamp(lodge.width * PARK_WIDTH_SHARE, LANE_MIN_WIDTH, trailWidth),
   };
   const parkY = stop.bottom + PARK_SINK - (park.width * aspect) / 2;
+  const reach = clamp(
+    valleyLane.x - turn.centerX,
+    -lodge.width * FINISH_REACH,
+    lodge.width * FINISH_REACH,
+  );
+  const stemEnd: Point = {
+    x: turn.centerX + reach,
+    y: turn.centerY - lodge.height * FINISH_DROP,
+  };
   const linksAreBelowAvatar = heroLinks.top >= avatar.bottom;
   const dropInEnd = linksAreBelowAvatar ? heroLinks.top : hero.bottom;
 
@@ -227,11 +308,14 @@ const buildRun = (parts: Parts): Run => {
     ...trailLegs,
     glide(lastTrailLeg.to, community.top, trailEnd, valleyLane),
     carve(community.top, lodge.top, valleyLane, sway),
-    glide(lodge.top, parkY, valleyLane, park),
+    glide(lodge.top, stemEnd.y, valleyLane, {
+      x: stemEnd.x,
+      width: laneWidth,
+    }),
   ];
 
   const startAnchor = avatar.centerY / viewportHeight;
-  const endAnchor = (parkY - maxScroll) / viewportHeight;
+  const endAnchor = (stemEnd.y - maxScroll) / viewportHeight;
   const easeSpan = (anchor: number) =>
     Math.min(
       viewportHeight *
@@ -247,9 +331,28 @@ const buildRun = (parts: Parts): Run => {
   return {
     legs,
     startY: avatar.centerY,
-    endY: parkY,
+    endY: stemEnd.y,
     maxScroll,
     aspect,
+    finish: {
+      fromScroll: clamp(
+        turn.centerY +
+          (Math.max(laneWidth, park.width) * aspect) / 2 +
+          FINISH_MARGIN -
+          viewportHeight,
+        0,
+        maxScroll,
+      ),
+      start: stemEnd,
+      width: park.width,
+      pointAt: pacedAlong(
+        finishCurves(
+          stemEnd,
+          { x: turn.centerX, y: turn.centerY },
+          { x: park.x, y: parkY },
+        ),
+      ),
+    },
     riderY: (scroll) => {
       const settle = smooth(shareOf(scroll, 0, settleSpan));
       const arrive = smooth(shareOf(scroll, maxScroll - arriveSpan, maxScroll));
@@ -279,10 +382,11 @@ const findParts = (): Parts | null => {
   const community = find(RIDER_HOOK.community);
   const lodge = find(RIDER_HOOK.lodge);
   const segments = findAll(RIDER_HOOK.segment);
+  const turns = findAll(RIDER_HOOK.turn);
   const stops = findAll(RIDER_HOOK.stop);
   if (!hero || !heroLinks || !avatar || !sprite) return null;
   if (!work || !trail || !community || !lodge) return null;
-  if (!segments.length || !stops.length) return null;
+  if (!segments.length || !turns.length || !stops.length) return null;
   return {
     hero,
     heroLinks,
@@ -293,6 +397,7 @@ const findParts = (): Parts | null => {
     community,
     lodge,
     segments,
+    turns,
     stops,
   };
 };
@@ -306,30 +411,61 @@ export const startRiderRun = () => {
   const motion = window.matchMedia(MOTION_ALLOWED);
   let run: Run | null = null;
   let frame = 0;
+  let finished = 0;
+  let finishDrawnAt = 0;
 
-  const draw = () => {
+  const requestDraw = () => {
+    frame ||= requestAnimationFrame(draw);
+  };
+
+  // The finish runs on the clock, not the scroll: the page ends before the J does.
+  const advanceFinish = (finish: Finish, scroll: number, now: number) => {
+    const elapsed = finishDrawnAt ? Math.max(now - finishDrawnAt, 0) : 0;
+    const arriving = scroll >= finish.fromScroll;
+    finished = arriving
+      ? Math.min(finished + elapsed / FINISH_MS, 1)
+      : Math.max(finished - elapsed / FINISH_UNDO_MS, 0);
+    const isMoving = arriving ? finished < 1 : finished > 0;
+    finishDrawnAt = isMoving ? now : 0;
+    if (isMoving) requestDraw();
+    return smooth(finished);
+  };
+
+  const draw = (now = performance.now()) => {
     frame = 0;
     if (!run) return;
+    const { finish } = run;
     const scroll = clamp(window.scrollY, 0, run.maxScroll);
-    const y = run.riderY(scroll);
-    const { x, width } = spotOn(run.legs, y);
-    const height = width * run.aspect;
+    const stemY = run.riderY(scroll);
+    const stem = spotOn(run.legs, stemY);
     const slope =
-      (spotOn(run.legs, y + LEAN_SPAN).x - spotOn(run.legs, y - LEAN_SPAN).x) /
+      (spotOn(run.legs, stemY + LEAN_SPAN).x -
+        spotOn(run.legs, stemY - LEAN_SPAN).x) /
       (2 * LEAN_SPAN);
     const offTheEnds = smooth(
-      shareOf(Math.min(y - run.startY, run.endY - y), 0, 2 * LEAN_SPAN),
+      shareOf(Math.min(stemY - run.startY, run.endY - stemY), 0, 2 * LEAN_SPAN),
     );
-    const lean =
+    const stemLean =
       clamp(slope * LEAN_PER_SLOPE, -LEAN_MAX, LEAN_MAX) * offTheEnds;
+
+    const share = advanceFinish(finish, scroll, now);
+    const onFinish = finish.pointAt(share);
+    const ahead = finish.pointAt(share + FINISH_HEADING_STEP);
+    const behind = finish.pointAt(share - FINISH_HEADING_STEP);
+    const sideways =
+      (ahead.x - behind.x) /
+      (Math.hypot(ahead.x - behind.x, ahead.y - behind.y) || 1);
+    const finishLean = LEAN_MAX * sideways * Math.sin(Math.PI * share);
+
+    const x = onFinish.x + (stem.x - finish.start.x) * (1 - share);
+    const y = onFinish.y + (stemY - finish.start.y) * (1 - share);
+    const width = mix(stem.width, finish.width, share);
+    const height = width * run.aspect;
+    const lean = stemLean * (1 - share) + finishLean;
     const left = toDevicePixel(x - width / 2);
     const top = toDevicePixel(y - scroll - height / 2);
     sprite.style.width = `${width.toFixed(1)}px`;
     sprite.style.transform = `translate(${left}px, ${top}px) rotate(${lean.toFixed(1)}deg)`;
-  };
-
-  const requestDraw = () => {
-    frame ||= requestAnimationFrame(draw);
   };
   const measure = () => {
     run = buildRun(parts);
@@ -356,6 +492,8 @@ export const startRiderRun = () => {
     run = null;
     cancelAnimationFrame(frame);
     frame = 0;
+    finished = 0;
+    finishDrawnAt = 0;
     resizes.disconnect();
     window.removeEventListener("scroll", requestDraw);
     window.removeEventListener("resize", measure);
