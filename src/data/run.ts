@@ -78,6 +78,10 @@ export const PROJECTS: Project[] = [
     stack: ["TypeScript", "Pebble Alloy"],
     links: [
       {
+        title: "Pebble Appstore",
+        url: "https://apps.repebble.com/aeropress-timer_cc90e8a3e8324eb1a31a90cd",
+      },
+      {
         title: "Project page",
         url: "https://ctsstc.github.io/pebble-aeropress-timer/",
       },
