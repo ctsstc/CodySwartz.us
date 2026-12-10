@@ -1,7 +1,7 @@
 ---
 id: CS-011
 title: "Design direction for the long single page"
-status: todo
+status: done
 phase: design
 priority: high
 size: M
@@ -15,6 +15,10 @@ The above-the-fold view is liked for being simple. Below it the page should grow
 
 ## Done when
 
-- [ ] Above the fold stays close to today: greeting, one paragraph, the snowboarder, the mountains
-- [ ] Scrolling reveals sections with a sticky nav that highlights the current section
-- [ ] Direction agreed with Cody from live previews before the sections are built out
+- [x] Above the fold stays close to today: greeting, one paragraph, the snowboarder, the mountains
+- [x] Scrolling reveals sections with a sticky nav that highlights the current section
+- [x] Direction agreed with Cody from live previews before the sections are built out
+
+## Notes
+
+2026-12-10: Cody chose Direction B, the mountain run, from the live previews of the three prototypes. The hero keeps its greeting, paragraph, snowboarder and mountains. Below it the page runs through Work, Journey, Community and Contact, with a sticky nav that marks the current section.
