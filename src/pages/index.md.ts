@@ -8,9 +8,9 @@ import {
   type Link,
   PROJECTS,
   type Project,
+  projectMeta,
   STACK_OVERFLOW,
   type Stop,
-  TRAIL_KEY,
   UPSTREAM,
   type Upstream,
 } from "../data/run";
@@ -33,15 +33,12 @@ const listItem = (site: Site, { title, url }: ListItem) =>
 const linkList = (site: Site, links: Link[]) =>
   links.map((link) => `- ${markdownLink(site, link)}`).join("\n");
 
-const project = (
-  site: Site,
-  { name, kind, year, outcome, stack, links }: Project,
-) =>
+const project = (site: Site, entry: Project) =>
   paragraphs([
-    `### ${name}`,
-    `${TRAIL_KEY[kind]}, ${year}. ${outcome}`,
-    `Stack: ${stack.join(", ")}`,
-    linkList(site, links),
+    `### ${entry.name}`,
+    `${projectMeta(entry)}. ${entry.outcome}`,
+    `Stack: ${entry.stack.join(", ")}`,
+    linkList(site, entry.links),
   ]);
 
 const stop = (

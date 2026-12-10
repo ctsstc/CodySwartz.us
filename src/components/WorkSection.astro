@@ -2,6 +2,7 @@
 import {
   GITHUB_REPOSITORIES_URL,
   PROJECTS,
+  projectMeta,
   TRAIL_KEY,
   type TrailKind,
 } from "../data/run";
@@ -27,29 +28,29 @@ const kinds = Object.entries(TRAIL_KEY) as [TrailKind, string][];
 
 <ul class="runs">
   {PROJECTS.map((project) => (
-    <li class="run-card">
+    <li class:list={["run-card", { soon: project.comingSoon }]}>
       <article>
         <header class="sign">
           <span class={`badge badge-${project.kind}`} aria-hidden="true" />
           <h3>{project.name}</h3>
         </header>
-        <p class="meta">
-          {TRAIL_KEY[project.kind]}, {project.year}
-        </p>
+        <p class="meta">{projectMeta(project)}</p>
         <p class="outcome">{project.outcome}</p>
         <ul class="stack" aria-label="Stack">
           {project.stack.map((tool) => (
             <li>{tool}</li>
           ))}
         </ul>
-        <p class="go">
-          {project.links.map(({ title, url }) => (
-            <a href={url}>
-              {title}
-              <span class="visually-hidden"> for {project.name}</span>
-            </a>
-          ))}
-        </p>
+        {project.links.length > 0 && (
+          <p class="go">
+            {project.links.map(({ title, url }) => (
+              <a href={url}>
+                {title}
+                <span class="visually-hidden"> for {project.name}</span>
+              </a>
+            ))}
+          </p>
+        )}
       </article>
     </li>
   ))}
@@ -151,6 +152,14 @@ const kinds = Object.entries(TRAIL_KEY) as [TrailKind, string][];
       background: white;
       box-shadow: 0 6px 0 $snow-edge;
     }
+  }
+
+  .soon article {
+    border-style: dashed;
+  }
+
+  .soon .sign {
+    background: $slope;
   }
 
   .sign {

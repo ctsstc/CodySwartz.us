@@ -15,7 +15,13 @@ export type Project = {
   outcome: string;
   stack: string[];
   links: Link[];
+  comingSoon?: boolean;
 };
+
+export const COMING_SOON = "Coming soon";
+
+export const projectMeta = ({ kind, year, comingSoon }: Project) =>
+  comingSoon ? COMING_SOON : `${TRAIL_KEY[kind]}, ${year}`;
 
 export const PROJECTS: Project[] = [
   {
@@ -115,6 +121,26 @@ export const PROJECTS: Project[] = [
         url: "https://github.com/ctsstc/pebble-aeropress-timer",
       },
     ],
+  },
+  {
+    name: "Gridcore",
+    kind: "web",
+    year: "2026",
+    comingSoon: true,
+    outcome:
+      "A grid tower defense where towers only fire when power reaches them. One simulation runs two games: a solo power maze, and a co-op mode where friends share one power budget.",
+    stack: ["TypeScript", "PixiJS", "Vite", "Cloudflare Workers"],
+    links: [],
+  },
+  {
+    name: "Pebble Overhead",
+    kind: "wrist",
+    year: "2026",
+    comingSoon: true,
+    outcome:
+      "A Pebble Time 2 app that shows the nearest aircraft overhead: callsign, airline, route, altitude, and the distance and bearing to spot it.",
+    stack: ["TypeScript", "Pebble Alloy", "ADS-B"],
+    links: [],
   },
   {
     name: "hackbot",
