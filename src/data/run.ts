@@ -19,6 +19,15 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
+    name: "Cornerstone Pizza",
+    kind: "web",
+    year: "2026",
+    outcome:
+      "The website for a pizza cart in Crooked River Ranch, Oregon. Menu prices follow the cart's Square catalog and the Google rating stays current, so nobody updates either by hand.",
+    stack: ["Next.js", "Tailwind", "Cloudflare Pages Functions", "KV", "Square API"],
+    links: [{ title: "Live site", url: "https://cornerstonepizza.net" }],
+  },
+  {
     name: "The YardStand",
     kind: "web",
     year: "2026",
