@@ -290,6 +290,8 @@ export type Upstream = {
 
 const GITHUB_LOGIN = "ctsstc";
 
+export const GITHUB_REPOSITORIES_URL = `https://github.com/${GITHUB_LOGIN}?tab=repositories`;
+
 // Every pull request of mine on one repository, whatever its state.
 const pullsOn = (repository: string) =>
   `https://github.com/${repository}/pulls?q=is%3Apr+author%3A${GITHUB_LOGIN}`;

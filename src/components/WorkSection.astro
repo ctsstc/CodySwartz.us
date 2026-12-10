@@ -1,11 +1,18 @@
 ---
-import { PROJECTS, TRAIL_KEY, type TrailKind } from "../data/run";
+import {
+  GITHUB_REPOSITORIES_URL,
+  PROJECTS,
+  TRAIL_KEY,
+  type TrailKind,
+} from "../data/run";
 
 const kinds = Object.entries(TRAIL_KEY) as [TrailKind, string][];
 ---
 
 <p class="lede">
-  A trail map of things I have built lately, plus a few old favorites.
+  A trail map of things I have built lately, plus a few old favorites. There
+  are about a hundred more in{" "}
+  <a href={GITHUB_REPOSITORIES_URL}>my public repos on GitHub</a>.
 </p>
 
 <dl class="trail-key">
@@ -62,6 +69,13 @@ const kinds = Object.entries(TRAIL_KEY) as [TrailKind, string][];
     padding-bottom: 16px;
     font-size: 18px;
     line-height: 1.5;
+
+    a {
+      text-decoration: underline;
+      text-decoration-color: $orange;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+    }
   }
 
   .trail-key {
