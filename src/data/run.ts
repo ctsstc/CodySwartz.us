@@ -143,7 +143,7 @@ export const JOURNEY: Stop[] = [
   {
     year: "2004",
     title: "First dive into programming",
-    org: "A programming for teens book",
+    org: "Game Programming for Teens, by Maneesh Sethi",
     years: "2004",
     detail:
       "The book I picked up in middle school. It is where the programming started.",
