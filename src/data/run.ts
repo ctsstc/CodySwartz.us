@@ -392,6 +392,25 @@ export const UPSTREAM: Upstream[] = [
   },
 ];
 
+export type Figure = { value: string; label: string };
+
+export const STACK_OVERFLOW = {
+  profile: "https://stackoverflow.com/users/349659/cts-ae",
+  since: "2010",
+  countedIn: "December 2026",
+  figures: [
+    { value: "15,281", label: "reputation" },
+    { value: "5.6M", label: "people reached" },
+    { value: "98", label: "answers" },
+  ] satisfies Figure[],
+  badges: { gold: 9, silver: 73, bronze: 70 },
+  topAnswer: {
+    summary: "how to run a command as administrator in the VS Code terminal",
+    votes: 255,
+    url: "https://stackoverflow.com/a/39948482",
+  },
+};
+
 export const CONTACT: Link[] = [
   { title: "LinkedIn", url: "https://www.linkedin.com/in/codyswartz/" },
   { title: "GitHub", url: "https://github.com/ctsstc" },
