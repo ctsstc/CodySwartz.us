@@ -23,3 +23,5 @@ The repo bundles Avenir Next LT Pro and Founders Grotesk. Confirm the web licenc
 ## Notes
 
 2026-12-01: every `@font-face` now has `font-display: swap`, and the page preloads `FoundersGrotesk-Bold.woff2`, the face the `h1` uses. Swap and the preload alone left the shift unchanged, so the font stacks now go through Arial fallback faces with `size-adjust` and ascent, descent and line gap overrides measured from the woff2 files against the page's own text. On a local build with slow 4G emulation, CLS went from 0.019 to 0 at 390 wide and from 0.011 to 0.002 at 1440 wide. The overrides need recomputing if a face changes, which matters for the licence box above.
+
+2026-12-10, after the redesign: the same three changes carry over to the new page. On a local build over an emulated slow 4G connection, the load-time layout shift went from 0.012 to 0.000 at 390 wide and from 0.009 to 0.002 at 1440 wide.
