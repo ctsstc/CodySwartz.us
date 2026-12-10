@@ -16,7 +16,11 @@ const heights = Array.from(
 
 <div class={`pines pines-${side}`} aria-hidden="true">
   {heights.map((height) => (
-    <svg width={Math.round(height * PINE_RATIO)} height={height}>
+    <svg
+      width={Math.round(height * PINE_RATIO)}
+      height={height}
+      aria-hidden="true"
+    >
       <use href="#pine" />
     </svg>
   ))}
