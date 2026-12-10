@@ -25,3 +25,5 @@ Issues 12, 13 and 14 on this repo date from 2021 and are covered by CS-010, CS-0
 - Issue 12, "Update info": asks for a new intro paragraph and updated links (its links box is already ticked). CS-010 fully covers it.
 - Issue 13, "Update Looks": asks for more contrast on the `h3` headings and links that stand out. CS-015 fully covers it and is done on the quality stack (headings are now `h2` with AA contrast), so the issue can close once that stack merges.
 - Issue 14, "Add My Journey to the site": asks for a journey timeline with dates or key moments as a sticky nav. CS-013 partly covers it: it has the timeline and sticky date markers, but not the issue's nav that highlights the current moment while scrolling, nor its question of whether the journey belongs on its own page.
+
+2026-12-10, after the redesign: issue 14 is mostly delivered. The Journey is a section of the home page, a trail with a year marker on every stop, and the sticky nav highlights the current section. Two parts of the issue are still open: the nav marks sections, not single moments, and the year markers do not stick while scrolling.
