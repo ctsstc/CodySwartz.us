@@ -2,7 +2,6 @@
 import { COMMUNITY, UPSTREAM } from "../data/run";
 
 const mergedUpstream = UPSTREAM.reduce((sum, fix) => sum + fix.merged, 0);
-const projectsMergedInto = UPSTREAM.filter((fix) => fix.merged > 0).length;
 ---
 
 <p class="lede">
@@ -47,10 +46,7 @@ const projectsMergedInto = UPSTREAM.filter((fix) => fix.merged > 0).length;
       </li>
     ))
   }
-  <li class="tally">
-    {mergedUpstream} pull requests merged across {projectsMergedInto} of these
-    projects.
-  </li>
+  <li class="tally">{mergedUpstream} pull requests merged in all.</li>
 </ul>
 
 <style lang="scss">
