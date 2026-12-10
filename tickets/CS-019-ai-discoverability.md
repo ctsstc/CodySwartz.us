@@ -29,3 +29,5 @@ Assistants and AI search answer questions about people from what they can fetch 
 - Neither file is in `sitemap.xml`. The sitemap lists canonical HTML pages, and the mirror is a copy of one.
 - `robots.txt` ships the retrieval-only policy: search and user-initiated agents are allowed, training tokens are disallowed. `Google-Extended` also covers Gemini grounding, so disallowing it keeps the page out of Gemini answers grounded in Search as well as out of training. The other policy, retrieval and training, is written out in the pull request for Cody to choose.
 - ByteDance publishes no crawler documentation, so `Bytespider` is listed from third-party reports.
+
+2026-12-10, after the redesign: `/index.md` now mirrors the whole page. After the hero it renders Work, Journey, Community and Contact from `src/data/run.ts`, in the nav's order from `src/data/sections.ts`. The one-line intro under each section heading is not mirrored, because that copy is written in the components and not in the data.
