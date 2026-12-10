@@ -1,12 +1,11 @@
 ---
 id: CS-019
 title: "AI discoverability: llms.txt and Markdown mirrors"
-status: in-progress
+status: done
 phase: quality
 priority: medium
 size: S
 depends_on: [CS-012]
-needs_cody: "Whether AI crawlers are allowed to train on the content, or only to retrieve it"
 created: 2026-11-30
 ---
 
@@ -18,7 +17,7 @@ Assistants and AI search answer questions about people from what they can fetch 
 
 - [x] `/llms.txt` with a short profile, services and links
 - [x] `/llms-full.txt` or per-page Markdown mirrors generated from the same content
-- [ ] robots.txt states a deliberate policy for AI crawlers
+- [x] robots.txt states a deliberate policy for AI crawlers
 
 ## Notes
 
@@ -31,3 +30,5 @@ Assistants and AI search answer questions about people from what they can fetch 
 - ByteDance publishes no crawler documentation, so `Bytespider` is listed from third-party reports.
 
 2026-12-10, after the redesign: `/index.md` now mirrors the whole page. After the hero it renders Work, Journey, Community and Contact from `src/data/run.ts`, in the nav's order from `src/data/sections.ts`. The one-line intro under each section heading is not mirrored, because that copy is written in the components and not in the data.
+
+2026-12-10: Cody chose retrieval only. Search and assistant lookups are allowed, and training crawlers are blocked.
