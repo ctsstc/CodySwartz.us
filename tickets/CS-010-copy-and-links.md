@@ -1,7 +1,7 @@
 ---
 id: CS-010
 title: "Update the intro copy and links"
-status: todo
+status: in-progress
 phase: content
 priority: medium
 size: S
@@ -27,3 +27,5 @@ Carries over GitHub issue 12 on this repo.
 Link check on 2026-12-01 with `curl -sI`: every URL answers. `upte.ch` gave a 301 to `www.uptechstudio.com`, so the link now points there. LinkedIn answers `HEAD` with 405 and a `GET` with a 301 to the same profile without the trailing slash, so it stays.
 
 Any new intro has to wrap to the same number of lines in Avenir, in the adjusted fallback and in plain Arial (CI's Linux Chrome behaves like plain Arial, which suggests the `local()` fallback does not match there). The body centers the page vertically, so one extra line after the font swap moves everything, and the desktop CLS budget of 0.01 fails.
+
+2026-12-10: Cody approved the applied intro wording for now, and chose to keep the three items without links ("Happy Hour", "EZ Menu & Delivery" and "Escape this continent") as plain text. The first box stays open until CS-009 settles the positioning.
