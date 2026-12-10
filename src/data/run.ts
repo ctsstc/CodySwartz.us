@@ -47,8 +47,15 @@ export const PROJECTS: Project[] = [
     kind: "web",
     year: "2026",
     outcome:
-      "Type any food and get a stamped ruling on which Cube Rule shape it is: toast, sandwich, taco, sushi and more.",
-    stack: ["React", "Cloudflare Pages Functions", "D1", "KV", "Turnstile"],
+      "Type any food and TypeSafe's Jev model rules which Cube Rule shape it is: toast, sandwich, taco, sushi and more. Jev answers 17 typed questions with probabilities, never text, and code turns them into the stamped ruling.",
+    stack: [
+      "TypeSafe Jev",
+      "React",
+      "Cloudflare Pages Functions",
+      "D1",
+      "KV",
+      "Turnstile",
+    ],
     links: [
       { title: "Live site", url: "https://cube-rule-oracle.pages.dev" },
       {
@@ -77,8 +84,8 @@ export const PROJECTS: Project[] = [
     kind: "web",
     year: "2026",
     outcome:
-      "Describe a bagel order and get a verdict under Uptech Studio's tongue in cheek bagel policy.",
-    stack: ["React", "Cloudflare Pages Functions", "KV"],
+      "Describe a bagel order and TypeSafe's Jev model rules on it under Uptech Studio's tongue in cheek bagel policy, from 8 typed questions.",
+    stack: ["TypeSafe Jev", "React", "Cloudflare Pages Functions", "KV"],
     links: [
       { title: "Live site", url: "https://bagel-review-board.pages.dev" },
       {
