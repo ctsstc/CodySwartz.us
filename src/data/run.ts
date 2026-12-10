@@ -24,7 +24,13 @@ export const PROJECTS: Project[] = [
     year: "2026",
     outcome:
       "The website for a pizza cart in Crooked River Ranch, Oregon. Menu prices follow the cart's Square catalog and the Google rating stays current, so nobody updates either by hand.",
-    stack: ["Next.js", "Tailwind", "Cloudflare Pages Functions", "KV", "Square API"],
+    stack: [
+      "Next.js",
+      "Tailwind",
+      "Cloudflare Pages Functions",
+      "KV",
+      "Square API",
+    ],
     links: [{ title: "Live site", url: "https://cornerstonepizza.net" }],
   },
   {
@@ -45,7 +51,10 @@ export const PROJECTS: Project[] = [
     stack: ["React", "Cloudflare Pages Functions", "D1", "KV", "Turnstile"],
     links: [
       { title: "Live site", url: "https://cube-rule-oracle.pages.dev" },
-      { title: "Source", url: "https://github.com/ctsstc/typesafe-ai-cube-rule" },
+      {
+        title: "Source",
+        url: "https://github.com/ctsstc/typesafe-ai-cube-rule",
+      },
     ],
   },
   {
@@ -94,7 +103,10 @@ export const PROJECTS: Project[] = [
         title: "Project page",
         url: "https://ctsstc.github.io/pebble-aeropress-timer/",
       },
-      { title: "Source", url: "https://github.com/ctsstc/pebble-aeropress-timer" },
+      {
+        title: "Source",
+        url: "https://github.com/ctsstc/pebble-aeropress-timer",
+      },
     ],
   },
   {
@@ -104,7 +116,9 @@ export const PROJECTS: Project[] = [
     outcome:
       "The OSU Cascades Tech Club's Discord bot. Moved it to TypeScript, added test coverage and shipped releases 2.0 to 2.4.",
     stack: ["TypeScript", "Discord.js", "Jest"],
-    links: [{ title: "Source", url: "https://github.com/osu-cascades/hackbot" }],
+    links: [
+      { title: "Source", url: "https://github.com/osu-cascades/hackbot" },
+    ],
   },
   {
     name: "Discord Key Binding Suppression",
@@ -161,14 +175,16 @@ export const JOURNEY: Stop[] = [
     title: "Programmer and Moderator",
     org: "Awesom-O Diablo II Bot",
     years: "2008 to 2020",
-    detail: "A first team software project: C#, SVN and a lot of community support.",
+    detail:
+      "A first team software project: C#, SVN and a lot of community support.",
   },
   {
     year: "2010",
     title: "AAOT, Computer Science",
     org: "Central Oregon Community College",
     years: "2010 to 2013",
-    detail: "Started on networking and switched to computer science in year two.",
+    detail:
+      "Started on networking and switched to computer science in year two.",
     turningPoint: "Dropped in on computer science",
   },
   {
@@ -284,8 +300,11 @@ export const COMMUNITY: Group[] = [
     name: "OSU Cascades Tech Club",
     role: "hackbot maintainer",
     years: "2017 to 2020",
-    detail: "221 commits and 30 merged pull requests on the club's Discord bot.",
-    links: [{ title: "hackbot", url: "https://github.com/osu-cascades/hackbot" }],
+    detail:
+      "221 commits and 30 merged pull requests on the club's Discord bot.",
+    links: [
+      { title: "hackbot", url: "https://github.com/osu-cascades/hackbot" },
+    ],
   },
 ];
 
@@ -414,6 +433,9 @@ export const STACK_OVERFLOW = {
 export const CONTACT: Link[] = [
   { title: "LinkedIn", url: "https://www.linkedin.com/in/codyswartz/" },
   { title: "GitHub", url: "https://github.com/ctsstc" },
-  { title: "StackOverflow", url: "https://stackoverflow.com/users/349659/cts-ae" },
+  {
+    title: "StackOverflow",
+    url: "https://stackoverflow.com/users/349659/cts-ae",
+  },
   { title: "Last Decade's Site", url: "/wp" },
 ];

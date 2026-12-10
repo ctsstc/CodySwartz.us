@@ -22,48 +22,42 @@ const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
   </div>
 
   <ol class="trail">
-    {
-      JOURNEY.map((stop) => (
-        <li class="stop">
-          <svg
-            class="segment"
-            data-rider={RIDER_HOOK.segment}
-            aria-hidden="true"
-          >
-            <use href="#trail-segment" />
-          </svg>
-          <span class="marker">{stop.year}</span>
-          <div class="card">
-            {stop.turningPoint && (
-              <p class="flag">
-                <span class="visually-hidden">Turning point: </span>
-                {stop.turningPoint}
-              </p>
-            )}
-            <h3>{stop.title}</h3>
-            <p class="org">
-              {stop.org}
-              {stop.years !== stop.year && (
-                <span class="years">, {stop.years}</span>
-              )}
+    {JOURNEY.map((stop) => (
+      <li class="stop">
+        <svg class="segment" data-rider={RIDER_HOOK.segment} aria-hidden="true">
+          <use href="#trail-segment" />
+        </svg>
+        <span class="marker">{stop.year}</span>
+        <div class="card">
+          {stop.turningPoint && (
+            <p class="flag">
+              <span class="visually-hidden">Turning point: </span>
+              {stop.turningPoint}
             </p>
-            <p class="detail">{stop.detail}</p>
-            {stop.roles && (
-              <ul class="roles">
-                {stop.roles.map((role) => (
-                  <li>
-                    <strong>{role.title}</strong>,{" "}
-                    <span class="role-years">{role.years}</span>
-                    <span class="role-detail">{role.detail}</span>
-                  </li>
-                ))}
-              </ul>
+          )}
+          <h3>{stop.title}</h3>
+          <p class="org">
+            {stop.org}
+            {stop.years !== stop.year && (
+              <span class="years">, {stop.years}</span>
             )}
-            {stop.link && <a href={stop.link.url}>{stop.link.title}</a>}
-          </div>
-        </li>
-      ))
-    }
+          </p>
+          <p class="detail">{stop.detail}</p>
+          {stop.roles && (
+            <ul class="roles">
+              {stop.roles.map((role) => (
+                <li>
+                  <strong>{role.title}</strong>,{" "}
+                  <span class="role-years">{role.years}</span>
+                  <span class="role-detail">{role.detail}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          {stop.link && <a href={stop.link.url}>{stop.link.title}</a>}
+        </div>
+      </li>
+    ))}
   </ol>
 </div>
 

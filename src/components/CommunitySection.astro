@@ -11,67 +11,59 @@ const { topAnswer } = STACK_OVERFLOW;
 </p>
 
 <ul class="board">
-  {
-    COMMUNITY.map((group) => (
-      <li class="notice">
-        <h3>{group.name}</h3>
-        <p class="role">
-          {group.role}
-          {group.years && <span>, {group.years}</span>}
-        </p>
-        <p class="detail">{group.detail}</p>
-        <p class="links">
-          {group.links.map(({ title, url }) => (
-            <a href={url}>
-              {title}
-              <span class="visually-hidden"> for {group.name}</span>
-            </a>
-          ))}
-        </p>
-      </li>
-    ))
-  }
+  {COMMUNITY.map((group) => (
+    <li class="notice">
+      <h3>{group.name}</h3>
+      <p class="role">
+        {group.role}
+        {group.years && <span>, {group.years}</span>}
+      </p>
+      <p class="detail">{group.detail}</p>
+      <p class="links">
+        {group.links.map(({ title, url }) => (
+          <a href={url}>
+            {title}
+            <span class="visually-hidden"> for {group.name}</span>
+          </a>
+        ))}
+      </p>
+    </li>
+  ))}
 </ul>
 
 <h3 class="upstream-title">Fixes sent upstream</h3>
 <ul class="upstream">
-  {
-    UPSTREAM.map((fix) => (
-      <li>
-        <span class="project">
-          <a href={fix.url}>{fix.project}</a>
-          {fix.merged > 1 && <span class="merged">{fix.merged} merged</span>}
-        </span>
-        <span class="what">{fix.what}</span>
-        <span class="years">{fix.years}</span>
-      </li>
-    ))
-  }
+  {UPSTREAM.map((fix) => (
+    <li>
+      <span class="project">
+        <a href={fix.url}>{fix.project}</a>
+        {fix.merged > 1 && <span class="merged">{fix.merged} merged</span>}
+      </span>
+      <span class="what">{fix.what}</span>
+      <span class="years">{fix.years}</span>
+    </li>
+  ))}
   <li class="tally">{mergedUpstream} pull requests merged in all.</li>
 </ul>
 
 <h3 class="answers-title">Answers on Stack Overflow</h3>
 <div class="answers">
   <dl class="figures">
-    {
-      STACK_OVERFLOW.figures.map(({ value, label }) => (
-        <div class="figure">
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))
-    }
+    {STACK_OVERFLOW.figures.map(({ value, label }) => (
+      <div class="figure">
+        <dt>{label}</dt>
+        <dd>{value}</dd>
+      </div>
+    ))}
     <div class="figure">
       <dt>badges</dt>
       <dd class="badges">
-        {
-          Object.entries(STACK_OVERFLOW.badges).map(([kind, count]) => (
-            <span class={`badge badge-${kind}`}>
-              {count}
-              <span class="visually-hidden"> {kind}</span>
-            </span>
-          ))
-        }
+        {Object.entries(STACK_OVERFLOW.badges).map(([kind, count]) => (
+          <span class={`badge badge-${kind}`}>
+            {count}
+            <span class="visually-hidden"> {kind}</span>
+          </span>
+        ))}
       </dd>
     </div>
   </dl>
