@@ -141,6 +141,15 @@ export type Stop = {
 
 export const JOURNEY: Stop[] = [
   {
+    year: "2004",
+    title: "First dive into programming",
+    org: "A programming for teens book",
+    years: "2004",
+    detail:
+      "The book I picked up in middle school. It is where the programming started.",
+    turningPoint: "Hooked on programming",
+  },
+  {
     year: "2005",
     title: "Rental Attendant, then Rental Night Manager",
     org: "Hoodoo Ski and Recreation",
