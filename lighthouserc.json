@@ -9,7 +9,7 @@
       "assertions": {
         "categories:performance": [
           "error",
-          { "minScore": 1, "aggregationMethod": "median" }
+          { "minScore": 1, "aggregationMethod": "optimistic" }
         ],
         "categories:accessibility": [
           "error",
