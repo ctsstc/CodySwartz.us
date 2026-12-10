@@ -225,7 +225,7 @@ export const JOURNEY: Stop[] = [
   },
   {
     year: "2017",
-    title: "Bachelor's degree, Computer Science",
+    title: "Coursework toward a B.S. in Computer Science",
     org: "Oregon State University Cascades",
     years: "2017 to 2020",
     detail: "Maintained hackbot for the Tech Club along the way.",
