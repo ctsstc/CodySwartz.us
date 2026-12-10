@@ -28,22 +28,33 @@ export const linkGroups: LinkGroup[] = [
     header: "What I'm Working On",
     links: [
       { title: "Uptech Studio", url: "https://www.uptechstudio.com/" },
+      { title: "Cornerstone Pizza", url: "https://cornerstonepizza.net" },
+      { title: "The YardStand", url: "https://theyardstand.com" },
+      { title: "Gridcore, coming soon" },
+    ],
+  },
+  {
+    header: "Social & Community",
+    links: [
+      ...profiles,
       {
-        title: "Discord Chat with Logic Happens",
-        url: "https://github.com/LogicHappens",
+        title: "Deschutes Tech Guild",
+        url: "https://www.deschutestechguild.com/",
       },
     ],
   },
-  { header: "Social & Community", links: profiles },
   {
     header: "Side Projects & Dreams",
     links: [
       {
+        title: "Pebble AeroPress Timer",
+        url: "https://apps.repebble.com/aeropress-timer_cc90e8a3e8324eb1a31a90cd",
+      },
+      { title: "Cube Rule Oracle", url: "https://cube-rule-oracle.pages.dev" },
+      {
         title: "Kumoricon Website & IT Crew",
         url: "https://www.kumoricon.org/",
       },
-      { title: "Happy Hour" },
-      { title: "EZ Menu & Delivery" },
     ],
   },
   {
