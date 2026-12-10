@@ -1,7 +1,7 @@
 ---
 id: CS-014
 title: "Section: open source and community"
-status: todo
+status: done
 phase: design
 priority: medium
 size: S
@@ -15,5 +15,9 @@ Merged upstream pull requests and community work (Kumoricon IT, BendJS) are evid
 
 ## Done when
 
-- [ ] Short list of notable upstream contributions with links
-- [ ] Community work named with roles
+- [x] Short list of notable upstream contributions with links
+- [x] Community work named with roles
+
+## Notes
+
+2026-12-10: the Community section names four groups with their roles, lists twelve upstream projects with links and merged counts, and adds Stack Overflow figures.

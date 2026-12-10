@@ -1,7 +1,7 @@
 ---
 id: CS-012
 title: "Section: selected work and projects"
-status: todo
+status: in-progress
 phase: design
 priority: high
 size: M
@@ -16,4 +16,8 @@ The site should show the work, not only link to profiles.
 ## Done when
 
 - [ ] Projects come from a content collection, one file per project
-- [ ] Each entry has a one-line outcome, the stack, and a link where one is public
+- [x] Each entry has a one-line outcome, the stack, and a link where one is public
+
+## Notes
+
+2026-12-10: the Work section ships as eight trail-map cards, each with an outcome line, its stack and its public links. The projects live in `src/data/run.ts`. Moving them into a content collection, one file per project, is what remains.
