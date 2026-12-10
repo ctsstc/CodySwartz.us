@@ -23,20 +23,20 @@ const FLAME_FRAMES = [
 ];
 ---
 
-<p class="lede">Come in out of the cold. These are the best ways to reach me.</p>
+<p class="lede">
+  Come in out of the cold. These are the best ways to reach me.
+</p>
 
 <div class="base-area">
   <div class="snowfall" aria-hidden="true"></div>
   <ul class="signposts">
-    {
-      CONTACT.map(({ title, url }) => (
-        <li>
-          <a class="signpost" href={url}>
-            {title}
-          </a>
-        </li>
-      ))
-    }
+    {CONTACT.map(({ title, url }) => (
+      <li>
+        <a class="signpost" href={url}>
+          {title}
+        </a>
+      </li>
+    ))}
   </ul>
 
   <div class="lodge-scene">
@@ -62,7 +62,8 @@ const FLAME_FRAMES = [
         fill="none"
         stroke="white"
         stroke-width="7"
-        stroke-linejoin="round"></path>
+        stroke-linejoin="round"
+      ></path>
       <path d="M150 150h60v50h-60z" fill="#ffc04d"></path>
       <path d="M180 150v50M150 175h60" stroke="#5b3a24" stroke-width="4"></path>
       <path d="M168 120 180 106 192 120v14h-24z" fill="#ffc04d"></path>
@@ -75,17 +76,16 @@ const FLAME_FRAMES = [
       </g>
       <path
         d="M0 206C60 192 120 200 180 198s120-8 180 6v16H0z"
-        fill="white"></path>
+        fill="white"
+      ></path>
       <g transform="translate(265 200) scale(1.25)">
-        {
-          FLAME_FRAMES.map((frame) => (
-            <g class="flame">
-              {frame.map((shape, layer) => (
-                <path class={FLAME_LAYERS[layer]} d={shape} />
-              ))}
-            </g>
-          ))
-        }
+        {FLAME_FRAMES.map((frame) => (
+          <g class="flame">
+            {frame.map((shape, layer) => (
+              <path class={FLAME_LAYERS[layer]} d={shape} />
+            ))}
+          </g>
+        ))}
         <path class="log-back" d="M-11 -3 9 1 8 4 -12 0z"></path>
         <path class="log-front" d="M11 -3 -9 1 -8 4 12 0z"></path>
       </g>
@@ -96,14 +96,16 @@ const FLAME_FRAMES = [
         y="214"
         width="1"
         height="1"
-        fill="none"></rect>
+        fill="none"
+      ></rect>
       <rect
         data-rider={RIDER_HOOK.turn}
         x="326"
         y="214"
         width="1"
         height="1"
-        fill="none"></rect>
+        fill="none"
+      ></rect>
       {/* Where the rider can pull up on the snow, either side of the door. */}
       <rect
         data-rider={RIDER_HOOK.stop}
@@ -111,14 +113,16 @@ const FLAME_FRAMES = [
         y="198"
         width="1"
         height="1"
-        fill="none"></rect>
+        fill="none"
+      ></rect>
       <rect
         data-rider={RIDER_HOOK.stop}
         x="236"
         y="196"
         width="1"
         height="1"
-        fill="none"></rect>
+        fill="none"
+      ></rect>
     </svg>
   </div>
 </div>
@@ -290,8 +294,12 @@ const FLAME_FRAMES = [
   // Plain elements behind the drawing, not shapes in it: browsers only hand these to the compositor reliably.
   .smoke {
     position: absolute;
-    left: math.percentage(math.div($chimney-x - $puff-size * 0.5, $lodge-width));
-    top: math.percentage(math.div($chimney-y - $puff-size * 0.5, $lodge-height));
+    left: math.percentage(
+      math.div($chimney-x - $puff-size * 0.5, $lodge-width)
+    );
+    top: math.percentage(
+      math.div($chimney-y - $puff-size * 0.5, $lodge-height)
+    );
     width: math.percentage(math.div($puff-size, $lodge-width));
     aspect-ratio: 1;
   }

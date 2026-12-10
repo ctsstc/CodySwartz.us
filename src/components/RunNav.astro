@@ -3,21 +3,21 @@ import { SECTIONS, timelineName } from "../data/sections";
 ---
 
 <nav class="run-nav" aria-label="Sections">
-  <a class="home" href="#top">Cody Swartz</a>
+  <a class="home" href="#top">
+    Cody Swartz
+  </a>
   <ul class="stops">
-    {
-      SECTIONS.map((section) => (
-        <li>
-          <a
-            class={`stop stop-${section.id}`}
-            href={`#${section.id}`}
-            style={`animation-timeline: ${timelineName(section.id)}`}
-          >
-            {section.label}
-          </a>
-        </li>
-      ))
-    }
+    {SECTIONS.map((section) => (
+      <li>
+        <a
+          class={`stop stop-${section.id}`}
+          href={`#${section.id}`}
+          style={`animation-timeline: ${timelineName(section.id)}`}
+        >
+          {section.label}
+        </a>
+      </li>
+    ))}
   </ul>
 </nav>
 

@@ -10,53 +10,49 @@ const kinds = Object.entries(TRAIL_KEY) as [TrailKind, string][];
 ---
 
 <p class="lede">
-  A trail map of things I have built lately, plus a few old favorites. There
-  are about a hundred more in{" "}
+  A trail map of things I have built lately, plus a few old favorites. There are
+  about a hundred more in{" "}
   <a href={GITHUB_REPOSITORIES_URL}>my public repos on GitHub</a>.
 </p>
 
 <dl class="trail-key">
   <dt>Trail key</dt>
-  {
-    kinds.map(([kind, label]) => (
-      <dd>
-        <span class={`badge badge-${kind}`} aria-hidden="true" />
-        {label}
-      </dd>
-    ))
-  }
+  {kinds.map(([kind, label]) => (
+    <dd>
+      <span class={`badge badge-${kind}`} aria-hidden="true" />
+      {label}
+    </dd>
+  ))}
 </dl>
 
 <ul class="runs">
-  {
-    PROJECTS.map((project) => (
-      <li class="run-card">
-        <article>
-          <header class="sign">
-            <span class={`badge badge-${project.kind}`} aria-hidden="true" />
-            <h3>{project.name}</h3>
-          </header>
-          <p class="meta">
-            {TRAIL_KEY[project.kind]}, {project.year}
-          </p>
-          <p class="outcome">{project.outcome}</p>
-          <ul class="stack" aria-label="Stack">
-            {project.stack.map((tool) => (
-              <li>{tool}</li>
-            ))}
-          </ul>
-          <p class="go">
-            {project.links.map(({ title, url }) => (
-              <a href={url}>
-                {title}
-                <span class="visually-hidden"> for {project.name}</span>
-              </a>
-            ))}
-          </p>
-        </article>
-      </li>
-    ))
-  }
+  {PROJECTS.map((project) => (
+    <li class="run-card">
+      <article>
+        <header class="sign">
+          <span class={`badge badge-${project.kind}`} aria-hidden="true" />
+          <h3>{project.name}</h3>
+        </header>
+        <p class="meta">
+          {TRAIL_KEY[project.kind]}, {project.year}
+        </p>
+        <p class="outcome">{project.outcome}</p>
+        <ul class="stack" aria-label="Stack">
+          {project.stack.map((tool) => (
+            <li>{tool}</li>
+          ))}
+        </ul>
+        <p class="go">
+          {project.links.map(({ title, url }) => (
+            <a href={url}>
+              {title}
+              <span class="visually-hidden"> for {project.name}</span>
+            </a>
+          ))}
+        </p>
+      </article>
+    </li>
+  ))}
 </ul>
 
 <style lang="scss">
