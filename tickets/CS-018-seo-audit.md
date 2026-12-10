@@ -41,3 +41,5 @@ Audit of the live site on 2026-11-30:
 - `/sitemap.xml` is a static endpoint, `src/pages/sitemap.xml.ts`, lighter than `@astrojs/sitemap` for one page and served at the path Search Console expects. Add new pages to its list.
 - `src/pages/404.astro` is served for missing paths through `not_found_handling` in `wrangler.jsonc`.
 - Local Lighthouse: mobile 100 / 89 / 100 / 100, desktop 100 / 89 / 100 / 100. Accessibility is CS-015.
+
+2026-12-10, after the redesign: the head, sitemap, robots file and 404 page carry over to the new page. Local Lighthouse on the redesigned page: SEO goes from 91 to 100, with performance 100, accessibility 94 and best practices 100 on mobile and desktop. Accessibility is CS-015.
