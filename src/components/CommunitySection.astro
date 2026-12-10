@@ -1,7 +1,8 @@
 ---
-import { COMMUNITY, UPSTREAM } from "../data/run";
+import { COMMUNITY, STACK_OVERFLOW, UPSTREAM } from "../data/run";
 
 const mergedUpstream = UPSTREAM.reduce((sum, fix) => sum + fix.merged, 0);
+const { topAnswer } = STACK_OVERFLOW;
 ---
 
 <p class="lede">
@@ -48,6 +49,42 @@ const mergedUpstream = UPSTREAM.reduce((sum, fix) => sum + fix.merged, 0);
   }
   <li class="tally">{mergedUpstream} pull requests merged in all.</li>
 </ul>
+
+<h3 class="answers-title">Answers on Stack Overflow</h3>
+<div class="answers">
+  <dl class="figures">
+    {
+      STACK_OVERFLOW.figures.map(({ value, label }) => (
+        <div class="figure">
+          <dt>{label}</dt>
+          <dd>{value}</dd>
+        </div>
+      ))
+    }
+    <div class="figure">
+      <dt>badges</dt>
+      <dd class="badges">
+        {
+          Object.entries(STACK_OVERFLOW.badges).map(([kind, count]) => (
+            <span class={`badge badge-${kind}`}>
+              {count}
+              <span class="visually-hidden"> {kind}</span>
+            </span>
+          ))
+        }
+      </dd>
+    </div>
+  </dl>
+  <p class="note">
+    Built up since {STACK_OVERFLOW.since}, mostly before the AI era. My top
+    answer, with {topAnswer.votes} votes, shows{" "}
+    <a href={topAnswer.url}>{topAnswer.summary}</a>.
+  </p>
+  <p class="counted">
+    Counted in {STACK_OVERFLOW.countedIn}.{" "}
+    <a href={STACK_OVERFLOW.profile}>Stack Overflow profile</a>
+  </p>
+</div>
 
 <style lang="scss">
   @use "../styles/breakpoints" as *;
@@ -155,7 +192,8 @@ const mergedUpstream = UPSTREAM.reduce((sum, fix) => sum + fix.merged, 0);
     line-height: 1.5;
   }
 
-  .upstream-title {
+  .upstream-title,
+  .answers-title {
     margin: 48px 0 0;
     padding: 10px 16px;
     width: fit-content;
@@ -245,5 +283,100 @@ const mergedUpstream = UPSTREAM.reduce((sum, fix) => sum + fix.merged, 0);
         grid-column: 3;
       }
     }
+  }
+
+  // Stack Overflow's own badge colors. The keys are quoted so Sass reads them as names, not colors.
+  $badge-colors: (
+    "gold": $badge-gold,
+    "silver": $badge-silver,
+    "bronze": $badge-bronze,
+  );
+
+  .answers {
+    padding: 8px 16px;
+    border: 8px solid $wood;
+    border-radius: 0 8px 8px 8px;
+    background: $pine;
+    color: white;
+    font-size: 16px;
+    line-height: 1.4;
+
+    a {
+      text-decoration: underline;
+      text-decoration-color: $orange;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    padding: 12px 0 16px;
+    border-bottom: 1px dashed rgb(255 255 255 / 0.3);
+
+    @media screen and (min-width: $breakpoint-mobile-small) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  .figure {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 4px;
+
+    dt {
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    dd {
+      color: $glow;
+      font-family: $font-stack;
+      font-size: 30px;
+      line-height: 1.1;
+    }
+  }
+
+  .figure .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    font-size: 24px;
+    line-height: 33px;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+
+    &::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      margin-bottom: 5px;
+      border-radius: 50%;
+    }
+  }
+
+  @each $kind, $color in $badge-colors {
+    .badge-#{$kind}::before {
+      background: $color;
+    }
+  }
+
+  .note {
+    padding: 12px 0;
+    border-bottom: 1px dashed rgb(255 255 255 / 0.3);
+  }
+
+  .counted {
+    padding: 12px 0;
+    color: $glow;
+    font-family: $font-stack;
   }
 </style>
