@@ -232,7 +232,7 @@ export const JOURNEY: Stop[] = [
   },
   {
     year: "2021",
-    title: "Senior Software Developer",
+    title: "Senior Software Engineer",
     org: "Uptech Studio",
     years: "2021",
     detail:
