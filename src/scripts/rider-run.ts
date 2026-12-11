@@ -8,6 +8,7 @@ import { TRAIL_SEGMENT } from "../data/trail";
 
 type Point = { x: number; y: number };
 type Spot = { x: number; width: number };
+type Flight = Point & { width: number };
 type Leg = { from: number; to: number; spotAt: (y: number) => Spot };
 type Box = {
   left: number;
@@ -81,6 +82,11 @@ const FINISH_REACH = 0.2;
 const FINISH_DROP = 0.38;
 const FINISH_MARGIN = 4;
 const FINISH_HEADING_STEP = 0.02;
+const FLIP_MS = 700;
+const FLIP_AFTER = 0.6;
+const FLIP_HOP = 1.1;
+const FLIP_SHOWN_UNTIL = 0.6;
+const FULL_TURN = 360;
 // Control point share that makes a cubic curve close to a quarter of an ellipse.
 const QUARTER_TURN = 0.55;
 
@@ -244,6 +250,24 @@ const shownShare = (hidden: Stretch[], y: number) =>
       ),
     1,
   );
+
+// A hop back to where the scroll wants the rider, with one backward turn on the way.
+const flipPose = (
+  from: Flight,
+  to: Flight,
+  progress: number,
+  aspect: number,
+) => {
+  const eased = smooth(progress);
+  const width = mix(from.width, to.width, eased);
+  const hop = FLIP_HOP * width * aspect * Math.sin(Math.PI * progress);
+  return {
+    x: mix(from.x, to.x, eased),
+    y: mix(from.y, to.y, eased) - hop,
+    width,
+    turn: progress < 1 ? FULL_TURN * eased * (to.x < from.x ? 1 : -1) : 0,
+  };
+};
 
 const spotOn = (legs: Leg[], y: number): Spot => {
   const leg = legs.findLast((candidate) => candidate.from <= y) ?? legs[0];
@@ -455,21 +479,34 @@ export const startRiderRun = () => {
   let run: Run | null = null;
   let frame = 0;
   let finished = 0;
-  let finishDrawnAt = 0;
+  let flipped = 0;
+  let flipFrom: Flight | null = null;
+  let drawn: Flight | null = null;
+  let tickedAt = 0;
 
   const requestDraw = () => {
     frame ||= requestAnimationFrame(draw);
   };
 
-  // The finish runs on the clock, not the scroll: the page ends before the J does.
+  // The finish and the flip run on the clock, not the scroll: the page ends before the J does.
   const advanceFinish = (finish: Finish, scroll: number, now: number) => {
-    const elapsed = finishDrawnAt ? Math.max(now - finishDrawnAt, 0) : 0;
+    const elapsed = tickedAt ? Math.max(now - tickedAt, 0) : 0;
     const arriving = scroll >= finish.fromScroll;
-    finished = arriving
-      ? Math.min(finished + elapsed / FINISH_MS, 1)
-      : Math.max(finished - elapsed / FINISH_UNDO_MS, 0);
-    const isMoving = arriving ? finished < 1 : finished > 0;
-    finishDrawnAt = isMoving ? now : 0;
+    if (flipFrom) {
+      flipped = Math.min(flipped + elapsed / FLIP_MS, 1);
+    } else if (arriving) {
+      finished = Math.min(finished + elapsed / FINISH_MS, 1);
+    } else if (finished >= FLIP_AFTER && drawn) {
+      flipFrom = drawn;
+      flipped = 0;
+      finished = 0;
+    } else {
+      finished = Math.max(finished - elapsed / FINISH_UNDO_MS, 0);
+    }
+    // One more frame after a flip lands, so a rider already back at the bottom starts the J again.
+    const isMoving =
+      flipFrom !== null || (arriving ? finished < 1 : finished > 0);
+    tickedAt = isMoving ? now : 0;
     if (isMoving) requestDraw();
     return smooth(finished);
   };
@@ -500,14 +537,27 @@ export const startRiderRun = () => {
       (Math.hypot(ahead.x - behind.x, ahead.y - behind.y) || 1);
     const finishLean = LEAN_MAX * sideways * Math.sin(Math.PI * share);
 
-    const x = onFinish.x + (stem.x - finish.start.x) * (1 - share);
-    const y = onFinish.y + (stemY - finish.start.y) * (1 - share);
-    const width = mix(stem.width, finish.width, share);
+    const onRoute: Flight = {
+      x: onFinish.x + (stem.x - finish.start.x) * (1 - share),
+      y: onFinish.y + (stemY - finish.start.y) * (1 - share),
+      width: mix(stem.width, finish.width, share),
+    };
+    const pose = flipFrom
+      ? flipPose(flipFrom, onRoute, flipped, run.aspect)
+      : { ...onRoute, turn: 0 };
+    // A flip stays in view most of the way, even when it lands in a hidden stretch.
+    const flipShown = flipFrom
+      ? 1 - smooth(shareOf(flipped, FLIP_SHOWN_UNTIL, 1))
+      : 0;
+    if (flipped === 1) flipFrom = null;
+    drawn = { x: pose.x, y: pose.y, width: pose.width };
+
+    const { x, y, width } = pose;
     const height = width * run.aspect;
-    const lean = stemLean * (1 - share) + finishLean;
+    const lean = stemLean * (1 - share) + finishLean + pose.turn;
     const left = toDevicePixel(x - width / 2);
     const top = toDevicePixel(y - scroll - height / 2);
-    const shown = shownShare(run.hidden, stemY);
+    const shown = Math.max(shownShare(run.hidden, stemY), flipShown);
     sprite.style.opacity = shown < 1 ? shown.toFixed(2) : "";
     sprite.style.width = `${width.toFixed(1)}px`;
     sprite.style.transform = `translate(${left}px, ${top}px) rotate(${lean.toFixed(1)}deg)`;
@@ -538,7 +588,10 @@ export const startRiderRun = () => {
     cancelAnimationFrame(frame);
     frame = 0;
     finished = 0;
-    finishDrawnAt = 0;
+    flipped = 0;
+    flipFrom = null;
+    drawn = null;
+    tickedAt = 0;
     resizes.disconnect();
     window.removeEventListener("scroll", requestDraw);
     window.removeEventListener("resize", measure);
