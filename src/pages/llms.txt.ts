@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { description, intro, name, profiles } from "../data/home";
+import { intro, name, profiles, summary } from "../data/home";
 
 const MARKDOWN_MIRROR_PATH = "/index.md";
 
@@ -9,7 +9,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = [
     `# ${name}`,
-    `> ${description}`,
+    `> ${summary}`,
     intro,
     `## Profiles\n\n${profileLinks.join("\n")}`,
     `## Pages\n\n- [Home page](${mirrorUrl}): the full home page as Markdown`,
