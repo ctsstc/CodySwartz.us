@@ -1,4 +1,6 @@
 ---
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import CommunitySection from "../components/CommunitySection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import JourneySection from "../components/JourneySection.astro";
@@ -32,8 +34,14 @@ const SCHEMA = {
 };
 
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const SOCIAL_IMAGE_PATH = "/images/og-image.png";
+// Chat apps cache the card by its address, so the address carries the file's own hash.
+const socialImageVersion = createHash("sha256")
+  .update(readFileSync(`public${SOCIAL_IMAGE_PATH}`))
+  .digest("hex")
+  .slice(0, 8);
 const socialImage = {
-  url: new URL("/images/og-image.png", Astro.site).href,
+  url: new URL(`${SOCIAL_IMAGE_PATH}?v=${socialImageVersion}`, Astro.site).href,
   width: 1200,
   height: 630,
   alt: "Hello there, I'm Cody Swartz, beside a snowboarder giving a thumbs up over the mountains",
