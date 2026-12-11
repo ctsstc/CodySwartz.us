@@ -1,5 +1,6 @@
 #!/bin/sh
-# Builds public/images/og-image.png, the 1200x630 social card, from the page artwork.
+# Builds public/images/og-image.png, the social card, from the page artwork.
+# The card is laid out at 1200x630 and drawn at twice that, so it stays sharp on dense screens.
 # Needs rsvg-convert and ImageMagick 7. Set FONT to a bold TTF if Arial Bold is elsewhere.
 set -eu
 
@@ -8,22 +9,26 @@ images="$root/public/images"
 font="${FONT:-/System/Library/Fonts/Supplemental/Arial Bold.ttf}"
 dark="#333333"
 orange="orange"
+scale=2
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
-rsvg-convert -w 1500 "$images/mountains.svg" -o "$work/mountains.png"
-rsvg-convert -h 400 "$images/snowboarder.svg" -o "$work/snowboarder.png"
-rsvg-convert -w 72 "$images/favicon.svg" -o "$work/favicon.png"
+# A length from the 1200x630 layout, in output pixels.
+px() { echo $(($1 * scale)); }
 
-magick -size 1200x630 xc:white \
-  \( "$work/mountains.png" -gravity center -crop 1200x+0+0 +repage \) \
+rsvg-convert -w "$(px 1500)" "$images/mountains.svg" -o "$work/mountains.png"
+rsvg-convert -h "$(px 400)" "$images/snowboarder.svg" -o "$work/snowboarder.png"
+rsvg-convert -w "$(px 72)" "$images/favicon.svg" -o "$work/favicon.png"
+
+magick -size "$(px 1200)x$(px 630)" xc:white \
+  \( "$work/mountains.png" -gravity center -crop "$(px 1200)x+0+0" +repage \) \
   -gravity south -composite \
-  "$work/snowboarder.png" -gravity northeast -geometry +130+50 -composite \
-  "$work/favicon.png" -gravity northwest -geometry +90+56 -composite \
-  -font "$font" -gravity northwest \
-  -fill "$dark" -pointsize 64 -annotate +90+150 "Hello there," \
-  -fill "$dark" -pointsize 64 -annotate +90+230 "I'm" \
-  -fill "$orange" -pointsize 64 -annotate +195+230 "Cody Swartz" \
+  "$work/snowboarder.png" -gravity northeast -geometry "+$(px 130)+$(px 50)" -composite \
+  "$work/favicon.png" -gravity northwest -geometry "+$(px 90)+$(px 56)" -composite \
+  -font "$font" -gravity northwest -pointsize "$(px 64)" \
+  -fill "$dark" -annotate "+$(px 90)+$(px 150)" "Hello there," \
+  -fill "$dark" -annotate "+$(px 90)+$(px 230)" "I'm" \
+  -fill "$orange" -annotate "+$(px 195)+$(px 230)" "Cody Swartz" \
   -strip -depth 8 -colors 64 -define png:compression-level=9 \
   "$images/og-image.png"
 
