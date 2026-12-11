@@ -13,11 +13,13 @@ trap 'rm -rf "$work"' EXIT
 
 rsvg-convert -w 1500 "$images/mountains.svg" -o "$work/mountains.png"
 rsvg-convert -h 400 "$images/snowboarder.svg" -o "$work/snowboarder.png"
+rsvg-convert -w 72 "$images/favicon.svg" -o "$work/favicon.png"
 
 magick -size 1200x630 xc:white \
   \( "$work/mountains.png" -gravity center -crop 1200x+0+0 +repage \) \
   -gravity south -composite \
   "$work/snowboarder.png" -gravity northeast -geometry +130+50 -composite \
+  "$work/favicon.png" -gravity northwest -geometry +90+56 -composite \
   -font "$font" -gravity northwest \
   -fill "$dark" -pointsize 64 -annotate +90+150 "Hello there," \
   -fill "$dark" -pointsize 64 -annotate +90+230 "I'm" \
