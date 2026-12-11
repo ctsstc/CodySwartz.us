@@ -31,6 +31,12 @@ type Parts = {
   turns: Element[];
   stops: Element[];
 };
+type Stretch = {
+  fadeFrom: number;
+  hiddenFrom: number;
+  hiddenTo: number;
+  shownFrom: number;
+};
 type Finish = {
   fromScroll: number;
   start: Point;
@@ -39,6 +45,7 @@ type Finish = {
 };
 type Run = {
   legs: Leg[];
+  hidden: Stretch[];
   startY: number;
   endY: number;
   maxScroll: number;
@@ -60,6 +67,8 @@ const CARVE_MAX = 18;
 const CARVE_MARGIN = 6;
 const CARVE_WAVELENGTH = 360;
 const CARVE_FADE = 0.15;
+const FADE_DISTANCE = 120;
+const DROP_IN_FADE_START = 0.35;
 const PARK_WIDTH_SHARE = 0.09;
 const PARK_SINK = 2;
 const LEAN_SPAN = 30;
@@ -223,6 +232,19 @@ const pacedAlong = (curves: Point[][]) => {
   };
 };
 
+// How much of the rider shows at a height: 1 on open snow, 0 inside a hidden stretch.
+const shownShare = (hidden: Stretch[], y: number) =>
+  hidden.reduce(
+    (shown, stretch) =>
+      Math.min(
+        shown,
+        y <= stretch.hiddenFrom
+          ? 1 - smooth(shareOf(y, stretch.fadeFrom, stretch.hiddenFrom))
+          : smooth(shareOf(y, stretch.hiddenTo, stretch.shownFrom)),
+      ),
+    1,
+  );
+
 const spotOn = (legs: Leg[], y: number): Spot => {
   const leg = legs.findLast((candidate) => candidate.from <= y) ?? legs[0];
   return leg.spotAt(clamp(y, leg.from, leg.to));
@@ -314,6 +336,26 @@ const buildRun = (parts: Parts): Run => {
     }),
   ];
 
+  // With no gutter to ride in, the lanes run behind the cards, so the rider sits those out.
+  const laneIsCovered = gutter < laneWidth;
+  const afterTrail = lastTrailLeg.to + FADE_DISTANCE;
+  const hidden: Stretch[] = laneIsCovered
+    ? [
+        {
+          fadeFrom: mix(avatar.centerY, dropInEnd, DROP_IN_FADE_START),
+          hiddenFrom: dropInEnd,
+          hiddenTo: Math.max(firstTrailLeg.from - FADE_DISTANCE, dropInEnd),
+          shownFrom: firstTrailLeg.from,
+        },
+        {
+          fadeFrom: lastTrailLeg.to,
+          hiddenFrom: afterTrail,
+          hiddenTo: Math.max(lodge.top - FADE_DISTANCE, afterTrail),
+          shownFrom: lodge.top,
+        },
+      ]
+    : [];
+
   const startAnchor = avatar.centerY / viewportHeight;
   const endAnchor = (stemEnd.y - maxScroll) / viewportHeight;
   const easeSpan = (anchor: number) =>
@@ -330,6 +372,7 @@ const buildRun = (parts: Parts): Run => {
 
   return {
     legs,
+    hidden,
     startY: avatar.centerY,
     endY: stemEnd.y,
     maxScroll,
@@ -464,6 +507,8 @@ export const startRiderRun = () => {
     const lean = stemLean * (1 - share) + finishLean;
     const left = toDevicePixel(x - width / 2);
     const top = toDevicePixel(y - scroll - height / 2);
+    const shown = shownShare(run.hidden, stemY);
+    sprite.style.opacity = shown < 1 ? shown.toFixed(2) : "";
     sprite.style.width = `${width.toFixed(1)}px`;
     sprite.style.transform = `translate(${left}px, ${top}px) rotate(${lean.toFixed(1)}deg)`;
   };
@@ -498,6 +543,7 @@ export const startRiderRun = () => {
     window.removeEventListener("scroll", requestDraw);
     window.removeEventListener("resize", measure);
     root.removeAttribute(RUN_ATTRIBUTE);
+    sprite.style.opacity = "";
     sprite.style.width = "";
     sprite.style.transform = "";
   };
