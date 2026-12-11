@@ -23,7 +23,7 @@ The route is a list of legs in document coordinates. Each leg covers a stretch o
 | Stem                   | the lane                                              | beside the outer pine            |
 | Finish                 | round the turn below the pine                         | the nearest stop beside the door |
 
-Everything is measured from the page, so the route follows the layout at any width. Where the gutter is wide the rider carves S-turns in it. Where there is no gutter it hugs the screen edge and tucks behind the cards.
+Everything is measured from the page, so the route follows the layout at any width. Where the gutter is wide the rider carves S-turns in it. Where the gutter is narrower than the rider, as on a phone, the lanes run behind the cards, so the rider fades out for those stretches. It shows where there is open snow: leaving the hero, along the Journey trail, and from the top of the lodge to the door.
 
 Scrolling decides how far down the route the rider is, as far as the end of the stem. It sits at mid-screen for most of the page, and eases from the avatar's spot at the top and to the stem's end at the bottom.
 
@@ -47,3 +47,4 @@ The rider lives inside the Journey trail map, so it rides over the trail line an
 - Scrolling the whole page must cause no layout shift. The rider moves by `transform` only.
 - Resizing mid-run must give the same position as a fresh load at that size.
 - The finish must stay on screen, keep clear of the footer text and end on the stop, at phone and desktop widths.
+- On a phone the rider must be fully visible on the trail and at the lodge, and fully hidden behind the Work cards and the Community board.
