@@ -31,7 +31,7 @@ Scrolling decides how far down the route the rider is, as far as the end of the 
 
 The last leg is a J: down past the outer pine, round a turn on the snow below it, and up to the stop beside the door. It runs on the clock, not the scroll, and takes about a second. It starts once the page has scrolled far enough for the whole J to be in view, which is a few pixels short of the bottom. A J tied to the scroll would have only those few pixels to play in and would flash past.
 
-Scrolling back up plays the finish in reverse, faster, and hands the rider back to the scroll.
+Scrolling back up once the rider is most of the way round the J sends it off with a backflip: it hops off the snow, turns once and cuts straight back to where the scroll wants it, in under a second. The flip plays out even if the page is scrolled down again, and then the J starts over. Leaving earlier than that just plays the J in reverse, faster.
 
 ## What the script reads from the page
 
