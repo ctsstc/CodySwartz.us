@@ -1,5 +1,13 @@
 ---
+import LodgeScene from "../components/LodgeScene.astro";
+import Snowfall from "../components/Snowfall.astro";
+import Sprites from "../components/Sprites.astro";
 import "../styles/globals.scss";
+
+const RIDER_WIDTH = 44;
+const RIDER_HEIGHT = Math.round((RIDER_WIDTH * 566.1) / 472);
+
+const currentYear = new Date().getFullYear();
 ---
 
 <html lang="en">
@@ -18,8 +26,11 @@ import "../styles/globals.scss";
     <title>Page not found | Cody Swartz</title>
   </head>
   <body>
-    <main class="container">
-      <div class="intro">
+    <Sprites />
+    <main class="lost">
+      <Snowfall />
+      <div class="message">
+        <p class="kicker">Out of bounds</p>
         <h1 class="title">
           Whoops,
           <br /> you're <em>off the trail</em>
@@ -31,67 +42,148 @@ import "../styles/globals.scss";
           </a>
         </p>
       </div>
-      <img
-        class="snowboarder"
-        alt=""
-        src="/images/snowboarder.svg"
-        width="472"
-        height="566"
-      />
+
+      <div class="base-area">
+        <div class="scene">
+          <LodgeScene />
+          <img
+            class="rider"
+            alt=""
+            src="/images/snowboarder.svg"
+            width={RIDER_WIDTH}
+            height={RIDER_HEIGHT}
+          />
+        </div>
+      </div>
     </main>
+
+    <footer class="footer">
+      <span>&copy; 2012-{currentYear} Cody Swartz. All rights reserved.</span>
+    </footer>
   </body>
 </html>
 
 <style lang="scss">
+  @use "sass:math";
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
   @use "../styles/fonts" as *;
+  @use "../styles/layers" as *;
 
-  .container {
-    padding: 40px 80px;
+  // The lodge drawing is 360 by 220. The rider waits on the snow just short of the fire.
+  $stop-x: math.percentage(math.div(228, 360));
+  $stop-rise: math.percentage(math.div(21, 220));
+
+  :global(body) {
     display: flex;
-    gap: 40px;
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column;
+    min-height: 100vh;
+  }
 
-    @media screen and (max-width: $breakpoint-mobile) {
-      flex-direction: column;
-      align-items: flex-start;
+  .lost {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 72px 20px 0;
+    overflow: clip;
+    background: linear-gradient($snow, $snow-deep 40%, $ice);
+
+    @media screen and (min-width: $breakpoint-mobile-small) {
+      padding: 96px 40px 0;
     }
 
-    @media screen and (max-width: $breakpoint-mobile-small) {
-      padding: 20px;
-      gap: 20px;
+    &::after {
+      content: "";
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 0;
+      height: 40px;
+      border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+      background: white;
     }
   }
 
+  .message {
+    position: relative;
+    z-index: $layer-content;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+
+    p {
+      max-width: 560px;
+      font-size: 18px;
+      line-height: 1.5;
+    }
+  }
+
+  .kicker {
+    display: inline-block;
+    margin-bottom: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: $sign;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
   .title {
-    font-size: 60px;
-    margin-bottom: 25px;
+    margin-bottom: 20px;
     font-family: $font-stack;
+    font-size: 48px;
 
     em {
       color: $orange;
       font-style: normal;
     }
 
-    @media screen and (max-width: $breakpoint-mobile) {
-      font-size: 40px;
+    @media screen and (min-width: $breakpoint-mobile-small) {
+      font-size: 64px;
     }
-  }
-
-  .intro p {
-    line-height: 150%;
-    max-width: 400px;
   }
 
   .home {
     text-decoration: underline;
+    text-decoration-color: $orange;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 4px;
   }
 
-  .snowboarder {
-    width: 200px;
-    max-width: 100%;
+  .base-area {
+    position: relative;
+    z-index: $layer-scenery;
+    display: flex;
+    justify-content: center;
+  }
+
+  .scene {
+    position: relative;
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .rider {
+    position: absolute;
+    left: $stop-x;
+    bottom: $stop-rise;
+    width: max(32px, 9%);
     height: auto;
+    transform: translateX(-50%);
+  }
+
+  .footer {
+    padding: 24px 20px 32px;
+    background: white;
+    text-align: center;
+    font-size: 15px;
   }
 </style>
