@@ -11,9 +11,11 @@ import RunNav from "../components/RunNav.astro";
 import {
   description,
   intro,
+  jobTitle,
   linkGroups,
   name,
   profiles,
+  summary,
   title,
 } from "../data/home";
 import { RIDER_HOOK } from "../data/rider-hooks";
@@ -44,12 +46,12 @@ const structuredData = {
   "@type": SCHEMA.profilePage,
   url: canonicalUrl,
   name: title,
-  description,
+  description: summary,
   mainEntity: {
     "@type": SCHEMA.person,
     name,
     url: canonicalUrl,
-    jobTitle: "Senior Developer",
+    jobTitle,
     sameAs: profiles.map(({ url }) => url),
   },
 };
