@@ -19,7 +19,7 @@ export const summary =
 export const jobTitle = "Senior Software Engineer";
 
 export const intro =
-  "I'm a senior developer born and raised in Bend, Oregon. When I'm not busy working, I like to snowboard, play video games, or travel around. These days I'm working with the Uptech Studio crew.";
+  "I'm a senior software engineer born and raised in Bend, Oregon. When I'm not busy working, I like to snowboard, play video games, or travel around. These days I'm working with the Uptech Studio crew.";
 
 export const profiles: Required<Link>[] = [
   { title: "LinkedIn", url: "https://www.linkedin.com/in/codyswartz/" },
