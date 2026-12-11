@@ -10,16 +10,16 @@ export const title = "Cody Swartz, senior software engineer from Bend, Oregon";
 
 // Shown to people, in search results and link previews.
 export const description =
-  "I'm a senior software engineer born and raised in Bend, Oregon. I like to snowboard, play video games and travel.";
+  "I'm a senior software engineer born and raised in Central Oregon and based in Bend. I like to snowboard, play video games and travel.";
 
 // Read by machines out of context, so it names its subject.
 export const summary =
-  "Cody Swartz is a senior software engineer born and raised in Bend, Oregon, who likes to snowboard, play video games and travel.";
+  "Cody Swartz is a senior software engineer, born and raised in Central Oregon and based in Bend, who likes to snowboard, play video games and travel.";
 
 export const jobTitle = "Senior Software Engineer";
 
 export const intro =
-  "I'm a senior software engineer born and raised in Bend, Oregon. When I'm not busy working, I like to snowboard, play video games, or travel around. These days I'm working with the Uptech Studio crew.";
+  "I'm a senior software engineer born and raised in Central Oregon and based in Bend. When I'm not busy working, I like to snowboard, play video games, or travel around. These days I'm working with the Uptech Studio crew.";
 
 export const profiles: Required<Link>[] = [
   { title: "LinkedIn", url: "https://www.linkedin.com/in/codyswartz/" },
