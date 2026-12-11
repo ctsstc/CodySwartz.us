@@ -37,7 +37,7 @@ Audit of the live site on 2026-11-30:
 2026-12-01, SEO head layer:
 
 - The homepage has a title, a proposed meta description, a canonical URL built from Astro's `site`, Open Graph and Twitter card tags, and `ProfilePage` JSON-LD whose `mainEntity` is the `Person` with the LinkedIn, GitHub and StackOverflow links as `sameAs`. No `Organization` while CS-009 is open, so the JSON-LD box covers Person and ProfilePage only.
-- The social card is `public/images/og-image.png` (1200 by 630, 18 KB), built by `scripts/og-image.sh` from the page artwork in Arial Bold.
+- The social card is `public/images/og-image.png` (2400 by 1260 in full color, 167 KB), built by `scripts/og-image.sh` from the page artwork in Arial Bold.
 - `/sitemap.xml` is a static endpoint, `src/pages/sitemap.xml.ts`, lighter than `@astrojs/sitemap` for one page and served at the path Search Console expects. Add new pages to its list.
 - `src/pages/404.astro` is served for missing paths through `not_found_handling` in `wrangler.jsonc`.
 - Local Lighthouse: mobile 100 / 89 / 100 / 100, desktop 100 / 89 / 100 / 100. Accessibility is CS-015.

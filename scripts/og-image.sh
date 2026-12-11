@@ -20,6 +20,7 @@ rsvg-convert -w "$(px 1500)" "$images/mountains.svg" -o "$work/mountains.png"
 rsvg-convert -h "$(px 400)" "$images/snowboarder.svg" -o "$work/snowboarder.png"
 rsvg-convert -w "$(px 72)" "$images/favicon.svg" -o "$work/favicon.png"
 
+# Keep the full colors: cutting to a palette (-colors) dithers the flat fills into speckle.
 magick -size "$(px 1200)x$(px 630)" xc:white \
   \( "$work/mountains.png" -gravity center -crop "$(px 1200)x+0+0" +repage \) \
   -gravity south -composite \
@@ -29,7 +30,7 @@ magick -size "$(px 1200)x$(px 630)" xc:white \
   -fill "$dark" -annotate "+$(px 90)+$(px 150)" "Hello there," \
   -fill "$dark" -annotate "+$(px 90)+$(px 230)" "I'm" \
   -fill "$orange" -annotate "+$(px 195)+$(px 230)" "Cody Swartz" \
-  -strip -depth 8 -colors 64 -define png:compression-level=9 \
+  -strip -depth 8 -define png:compression-level=9 \
   "$images/og-image.png"
 
 magick identify "$images/og-image.png"
