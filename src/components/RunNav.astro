@@ -27,6 +27,10 @@ import { SECTIONS, timelineName } from "../data/sections";
   @use "../styles/layers" as *;
   @use "../styles/fonts" as *;
 
+  $nav-height: 56px;
+  $nav-border: 2px;
+  $nav-gutter: 80px;
+
   .run-nav {
     position: sticky;
     top: 0;
@@ -35,10 +39,10 @@ import { SECTIONS, timelineName } from "../data/sections";
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    height: 56px;
-    padding: 0 80px;
+    height: $nav-height;
+    padding: 0 $nav-gutter;
     background: white;
-    border-bottom: 2px solid $snow-edge;
+    border-bottom: $nav-border solid $snow-edge;
 
     @media screen and (max-width: $breakpoint-mobile-small) {
       padding: 0 8px;
