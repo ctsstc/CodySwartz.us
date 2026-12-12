@@ -108,16 +108,16 @@ const structuredData = {
   <body style={TIMELINE_SCOPE_STYLE}>
     <Sprites />
     <header class="hero" id="top" data-rider={RIDER_HOOK.hero}>
+      <img
+        class="mark"
+        alt=""
+        src="/images/favicon.svg"
+        width="28"
+        height="28"
+      />
       <div>
         <div class="container">
           <div class="intro">
-            <img
-              class="mark"
-              alt=""
-              src="/images/favicon.svg"
-              width="28"
-              height="28"
-            />
             <h1 class="title">
               Hello there,
               <br /> I'm <em>{name}</em>
@@ -234,7 +234,11 @@ const structuredData = {
   @use "../styles/fonts" as *;
   @use "../styles/nav" as *;
 
+  $phone-inset: 20px;
+  $mark-to-title: 16px;
+
   .hero {
+    position: relative;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -258,18 +262,21 @@ const structuredData = {
     }
 
     @media screen and (max-width: $breakpoint-mobile-small) {
-      padding: 20px;
+      padding: $phone-inset;
+      padding-top: $phone-inset + $mark-size + $mark-to-title;
       gap: 20px 0;
     }
   }
 
-  // Phones only: wider screens show the nav's mark, fixed in the left gutter.
+  // Sits where the docked nav shows its own mark. On phones it lines up with the hero's text.
   .mark {
-    display: none;
+    position: absolute;
+    top: $mark-top;
+    left: $mark-inset;
 
     @media screen and (max-width: $breakpoint-mobile-small) {
-      display: block;
-      margin-bottom: 16px;
+      top: $phone-inset;
+      left: $phone-inset;
     }
   }
 
