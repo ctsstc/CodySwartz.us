@@ -274,6 +274,10 @@ const structuredData = {
     top: $mark-top;
     left: $mark-inset;
 
+    @media screen and (max-width: $breakpoint-nav-compact) {
+      left: $nav-gutter-compact;
+    }
+
     @media screen and (max-width: $breakpoint-mobile-small) {
       top: $phone-inset;
       left: $phone-inset;
