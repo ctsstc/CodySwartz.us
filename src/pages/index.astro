@@ -111,6 +111,13 @@ const structuredData = {
       <div>
         <div class="container">
           <div class="intro">
+            <img
+              class="mark"
+              alt=""
+              src="/images/favicon.svg"
+              width="28"
+              height="28"
+            />
             <h1 class="title">
               Hello there,
               <br /> I'm <em>{name}</em>
@@ -252,6 +259,16 @@ const structuredData = {
     @media screen and (max-width: $breakpoint-mobile-small) {
       padding: 20px;
       gap: 20px 0;
+    }
+  }
+
+  // Phones only: wider screens show the nav's mark, fixed in the left gutter.
+  .mark {
+    display: none;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      display: block;
+      margin-bottom: 16px;
     }
   }
 
