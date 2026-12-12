@@ -2,9 +2,9 @@
 import { SECTIONS, timelineName } from "../data/sections";
 ---
 
-<img class="mark" src="/images/favicon.svg" alt="" width="28" height="28" />
 <nav class="run-nav" aria-label="Sections">
   <a class="home" href="#top">
+    <img class="mark" src="/images/favicon.svg" alt="" width="28" height="28" />
     Cody Swartz
   </a>
   <ul class="stops">
@@ -23,14 +23,11 @@ import { SECTIONS, timelineName } from "../data/sections";
 </nav>
 
 <style lang="scss">
-  @use "sass:math";
   @use "../styles/breakpoints" as *;
   @use "../styles/colors" as *;
   @use "../styles/layers" as *;
   @use "../styles/fonts" as *;
   @use "../styles/nav" as *;
-
-  $mark-reach: $mark-size + $mark-gap;
 
   .run-nav {
     position: sticky;
@@ -41,7 +38,7 @@ import { SECTIONS, timelineName } from "../data/sections";
     justify-content: space-between;
     gap: 16px;
     height: $nav-height;
-    padding: 0 $nav-gutter;
+    padding: 0 $nav-gutter 0 $mark-inset;
     background: white;
     border-bottom: $nav-border solid $snow-edge;
 
@@ -50,10 +47,10 @@ import { SECTIONS, timelineName } from "../data/sections";
     }
   }
 
-  // The link reaches under the mark, so a click on the mark goes home too.
   .home {
-    margin-left: -$mark-reach;
-    padding-left: $mark-reach;
+    display: flex;
+    align-items: center;
+    gap: $mark-gap;
     font-family: $font-stack;
     font-size: 22px;
 
@@ -62,20 +59,9 @@ import { SECTIONS, timelineName } from "../data/sections";
     }
   }
 
-  // Fixed in the page's left gutter: top left of the hero until the nav docks beside it.
-  // Phones have no gutter, so the hero shows its own mark there.
   .mark {
-    position: fixed;
-    top: math.div($nav-height - $nav-border - $mark-size, 2);
-    left: $nav-gutter - $mark-reach;
-    z-index: $layer-nav-mark;
     width: $mark-size;
     height: $mark-size;
-    pointer-events: none;
-
-    @media screen and (max-width: $breakpoint-mobile-small) {
-      display: none;
-    }
   }
 
   .stops {
