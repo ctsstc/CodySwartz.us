@@ -1,0 +1,11 @@
+@use "sass:math";
+
+$nav-height: 56px;
+$nav-border: 2px;
+$nav-gutter: 80px;
+$mark-size: 28px;
+$mark-gap: 12px;
+
+// The mark sits in the left gutter, so the name still starts at the gutter's edge.
+$mark-inset: $nav-gutter - $mark-gap - $mark-size;
+$mark-top: math.div($nav-height - $nav-border - $mark-size, 2);

@@ -108,6 +108,13 @@ const structuredData = {
   <body style={TIMELINE_SCOPE_STYLE}>
     <Sprites />
     <header class="hero" id="top" data-rider={RIDER_HOOK.hero}>
+      <img
+        class="mark"
+        alt=""
+        src="/images/favicon.svg"
+        width="28"
+        height="28"
+      />
       <div>
         <div class="container">
           <div class="intro">
@@ -225,8 +232,13 @@ const structuredData = {
   @use "../styles/colors" as *;
   @use "../styles/layers" as *;
   @use "../styles/fonts" as *;
+  @use "../styles/nav" as *;
+
+  $phone-inset: 20px;
+  $mark-to-title: 16px;
 
   .hero {
+    position: relative;
     min-height: 100vh;
     display: flex;
     justify-content: center;
@@ -250,8 +262,21 @@ const structuredData = {
     }
 
     @media screen and (max-width: $breakpoint-mobile-small) {
-      padding: 20px;
+      padding: $phone-inset;
+      padding-top: $phone-inset + $mark-size + $mark-to-title;
       gap: 20px 0;
+    }
+  }
+
+  // Sits where the docked nav shows its own mark. On phones it lines up with the hero's text.
+  .mark {
+    position: absolute;
+    top: $mark-top;
+    left: $mark-inset;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      top: $phone-inset;
+      left: $phone-inset;
     }
   }
 
@@ -311,7 +336,7 @@ const structuredData = {
   .section {
     position: relative;
     padding: 72px 20px;
-    scroll-margin-top: 56px;
+    scroll-margin-top: $nav-height;
     view-timeline-axis: block;
     view-timeline-inset: 35% 64%;
     overflow: clip;
