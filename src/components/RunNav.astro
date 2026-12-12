@@ -5,7 +5,7 @@ import { SECTIONS, timelineName } from "../data/sections";
 <nav class="run-nav" aria-label="Sections">
   <a class="home" href="#top">
     <img class="mark" src="/images/favicon.svg" alt="" width="28" height="28" />
-    Cody Swartz
+    <span class="name">Cody Swartz</span>
   </a>
   <ul class="stops">
     {SECTIONS.map((section) => (
@@ -62,6 +62,12 @@ import { SECTIONS, timelineName } from "../data/sections";
   .mark {
     width: $mark-size;
     height: $mark-size;
+  }
+
+  // Founders Grotesk sits high in its line box. This centers its capitals on the mark.
+  .name {
+    position: relative;
+    top: 4px;
   }
 
   .stops {
