@@ -108,20 +108,22 @@ const structuredData = {
   <body style={TIMELINE_SCOPE_STYLE}>
     <Sprites />
     <header class="hero" id="top" data-rider={RIDER_HOOK.hero}>
-      <img
-        class="mark"
-        alt=""
-        src="/images/favicon.svg"
-        width="28"
-        height="28"
-      />
-      <div>
+      <div class="content">
         <div class="container">
           <div class="intro">
-            <h1 class="title">
-              Hello there,
-              <br /> I'm <em>{name}</em>
-            </h1>
+            <div class="headline">
+              <img
+                class="mark"
+                alt=""
+                src="/images/favicon.svg"
+                width="28"
+                height="28"
+              />
+              <h1 class="title">
+                Hello there,
+                <br /> I'm <em>{name}</em>
+              </h1>
+            </div>
 
             <p>{intro}</p>
             <img
@@ -248,9 +250,13 @@ const structuredData = {
     background-position: center bottom;
   }
 
-  .container {
-    position: relative;
+  // Nothing between the hero and the mark is positioned, so the mark anchors to the hero's corner.
+  // A flex item takes a z-index without being positioned.
+  .content {
     z-index: $layer-content;
+  }
+
+  .container {
     padding: 40px 80px;
     display: flex;
     gap: 0 40px;
@@ -284,10 +290,13 @@ const structuredData = {
     }
   }
 
+  .headline {
+    margin-bottom: 25px;
+  }
+
   .title {
     font-size: 60px;
     max-width: 600px;
-    margin-bottom: 25px;
     font-family: $font-stack;
 
     em {
