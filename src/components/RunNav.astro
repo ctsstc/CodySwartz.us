@@ -59,7 +59,14 @@ import { SECTIONS, timelineName } from "../data/sections";
     font-size: 22px;
     white-space: nowrap;
 
+    // Pads the link out to a thumb-sized target without moving the mark.
     @media screen and (max-width: $breakpoint-mobile-small) {
+      align-self: stretch;
+      margin: 0 (-$nav-gutter-phone);
+      padding: 0 $nav-gutter-phone;
+    }
+
+    @media screen and (max-width: $breakpoint-nav-links-only) {
       display: none;
     }
   }
@@ -73,6 +80,15 @@ import { SECTIONS, timelineName } from "../data/sections";
   .name {
     position: relative;
     top: 4px;
+
+    // Phones have room for the mark only. The name stays in the page to name the link.
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
   }
 
   .stops {
