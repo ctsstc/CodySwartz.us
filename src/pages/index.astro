@@ -112,13 +112,14 @@ const structuredData = {
         <div class="container">
           <div class="intro">
             <div class="headline">
-              <img
-                class="mark"
-                alt=""
-                src="/images/favicon.svg"
-                width="28"
-                height="28"
-              />
+              <a class="mark" href="#top">
+                <img
+                  alt={`${name}, home`}
+                  src="/images/favicon.svg"
+                  width="28"
+                  height="28"
+                />
+              </a>
               <h1 class="title">
                 Hello there,
                 <br /> I'm <em>{name}</em>
@@ -287,6 +288,10 @@ const structuredData = {
     @media screen and (max-width: $breakpoint-mobile-small) {
       top: $phone-inset;
       left: $phone-inset;
+    }
+
+    img {
+      display: block;
     }
   }
 
