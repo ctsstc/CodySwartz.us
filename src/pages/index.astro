@@ -238,7 +238,11 @@ const structuredData = {
   @use "../styles/nav" as *;
 
   $phone-inset: 20px;
-  $mark-to-title: 16px;
+  $phone-mark-size: 40px;
+  // The title's longer line, "I'm Cody Swartz", is 7.04em wide. Dividing by a little more keeps it whole.
+  $title-line-ems: 7.1;
+  // Founders Grotesk sits high in its line box: its capitals center this share of the font size above the middle.
+  $title-cap-rise: 0.19;
 
   .hero {
     position: relative;
@@ -270,12 +274,11 @@ const structuredData = {
 
     @media screen and (max-width: $breakpoint-mobile-small) {
       padding: $phone-inset;
-      padding-top: $phone-inset + $mark-size + $mark-to-title;
       gap: 20px 0;
     }
   }
 
-  // Sits where the docked nav shows its own mark. On phones it lines up with the hero's text.
+  // Sits where the docked nav shows its own mark. The phone nav has no mark, so there it sits beside the title.
   .mark {
     position: absolute;
     top: $mark-top;
@@ -286,17 +289,38 @@ const structuredData = {
     }
 
     @media screen and (max-width: $breakpoint-mobile-small) {
-      top: $phone-inset;
-      left: $phone-inset;
+      position: relative;
+      top: calc(var(--title-size) * -#{$title-cap-rise});
+      left: 0;
+      flex: none;
     }
 
     img {
       display: block;
+
+      @media screen and (max-width: $breakpoint-mobile-small) {
+        width: $phone-mark-size;
+        height: $phone-mark-size;
+      }
     }
   }
 
   .headline {
     margin-bottom: 25px;
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      // Narrow phones shrink the title so the mark fits beside it without a third line.
+      --title-size: min(
+        40px,
+        calc(
+          (100vw - #{$phone-inset * 2 + $phone-mark-size + $mark-gap}) /
+            #{$title-line-ems}
+        )
+      );
+      display: flex;
+      align-items: center;
+      gap: $mark-gap;
+    }
   }
 
   .title {
@@ -311,6 +335,10 @@ const structuredData = {
 
     @media screen and (max-width: $breakpoint-mobile) {
       font-size: 40px;
+    }
+
+    @media screen and (max-width: $breakpoint-mobile-small) {
+      font-size: var(--title-size);
     }
   }
 
