@@ -14,7 +14,10 @@ scale=2
 # The mark and the greeting, in the 1200x630 layout.
 left=90
 mark_size=72
-mark_top=56
+mark_gap=20
+# Centers the mark on the capitals of the two lines.
+mark_top=177
+title_left=$((left + mark_size + mark_gap))
 title_size=64
 line_one_top=150
 line_two_top=230
@@ -38,9 +41,9 @@ magick -size "$(px 1200)x$(px 630)" xc:white \
   "$work/snowboarder.png" -gravity northeast -geometry "+$(px 130)+$(px 50)" -composite \
   "$work/favicon.png" -gravity northwest -geometry "+$(px $left)+$(px $mark_top)" -composite \
   -font "$font" -gravity northwest -pointsize "$(px $title_size)" \
-  -fill "$dark" -annotate "+$(px $left)+$(px $line_one_top)" "Hello there," \
-  -fill "$dark" -annotate "+$(px $left)+$(px $line_two_top)" "I'm" \
-  -fill "$orange" -annotate "+$(px $((left + name_indent)))+$(px $line_two_top)" "Cody Swartz" \
+  -fill "$dark" -annotate "+$(px $title_left)+$(px $line_one_top)" "Hello there," \
+  -fill "$dark" -annotate "+$(px $title_left)+$(px $line_two_top)" "I'm" \
+  -fill "$orange" -annotate "+$(px $((title_left + name_indent)))+$(px $line_two_top)" "Cody Swartz" \
   -strip -depth 8 -define png:compression-level=9 \
   "$images/og-image.png"
 
