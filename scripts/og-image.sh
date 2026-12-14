@@ -10,6 +10,17 @@ font="${FONT:-/System/Library/Fonts/Supplemental/Arial Bold.ttf}"
 dark="#333333"
 orange="orange"
 scale=2
+
+# The mark and the greeting, in the 1200x630 layout.
+left=90
+mark_size=72
+mark_top=56
+title_size=64
+line_one_top=150
+line_two_top=230
+# The width of "I'm " at the title's size, where the name starts.
+name_indent=105
+
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
 
@@ -18,18 +29,18 @@ px() { echo $(($1 * scale)); }
 
 rsvg-convert -w "$(px 1500)" "$images/mountains.svg" -o "$work/mountains.png"
 rsvg-convert -h "$(px 400)" "$images/snowboarder.svg" -o "$work/snowboarder.png"
-rsvg-convert -w "$(px 72)" "$images/favicon.svg" -o "$work/favicon.png"
+rsvg-convert -w "$(px $mark_size)" "$images/favicon.svg" -o "$work/favicon.png"
 
 # Keep the full colors: cutting to a palette (-colors) dithers the flat fills into speckle.
 magick -size "$(px 1200)x$(px 630)" xc:white \
   \( "$work/mountains.png" -gravity center -crop "$(px 1200)x+0+0" +repage \) \
   -gravity south -composite \
   "$work/snowboarder.png" -gravity northeast -geometry "+$(px 130)+$(px 50)" -composite \
-  "$work/favicon.png" -gravity northwest -geometry "+$(px 90)+$(px 56)" -composite \
-  -font "$font" -gravity northwest -pointsize "$(px 64)" \
-  -fill "$dark" -annotate "+$(px 90)+$(px 150)" "Hello there," \
-  -fill "$dark" -annotate "+$(px 90)+$(px 230)" "I'm" \
-  -fill "$orange" -annotate "+$(px 195)+$(px 230)" "Cody Swartz" \
+  "$work/favicon.png" -gravity northwest -geometry "+$(px $left)+$(px $mark_top)" -composite \
+  -font "$font" -gravity northwest -pointsize "$(px $title_size)" \
+  -fill "$dark" -annotate "+$(px $left)+$(px $line_one_top)" "Hello there," \
+  -fill "$dark" -annotate "+$(px $left)+$(px $line_two_top)" "I'm" \
+  -fill "$orange" -annotate "+$(px $((left + name_indent)))+$(px $line_two_top)" "Cody Swartz" \
   -strip -depth 8 -define png:compression-level=9 \
   "$images/og-image.png"
 
